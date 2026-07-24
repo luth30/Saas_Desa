@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Tenant Desa - Lumina Village Super Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#d3e4fe",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#131b2e",
+                      "on-tertiary-container": "#f5fff7",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#bdcac1",
+                      "outline": "#6e7b6c",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#3e4943",
+                      "primary-fixed-dim": "#62df7d",
+                      "outline-variant": "#bdcaba",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-primary-container": "#f7fff2",
+                      "on-surface-variant": "#3e4a3d",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#6b7770",
+                      "surface-container-highest": "#d3e4fe",
+                      "primary-container": "#00873a",
+                      "on-primary-fixed-variant": "#005320",
+                      "on-primary-fixed": "#002109",
+                      "inverse-surface": "#213145",
+                      "secondary-container": "#dae2fd",
+                      "on-tertiary-fixed": "#131e19",
+                      "tertiary-fixed": "#d9e6dd",
+                      "surface": "#f8f9ff",
+                      "surface-container-high": "#dce9ff",
+                      "tertiary": "#535f58",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "primary-fixed": "#7ffc97",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "secondary": "#565e74",
+                      "error": "#ba1a1a",
+                      "surface-bright": "#f8f9ff",
+                      "background": "#f8f9ff",
+                      "primary": "#006b2c",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#e5eeff",
+                      "secondary-fixed": "#dae2fd",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-container": "#5c647a",
+                      "inverse-primary": "#62df7d",
+                      "surface-tint": "#006e2d",
+                      "surface-dim": "#cbdbf5",
+                      "on-background": "#0b1c30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sidebar-width": "280px",
+                      "container-padding": "32px",
+                      "max-content-width": "1440px",
+                      "gutter": "24px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Sora"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Sora"
+                      ],
+                      "headline-md": [
+                              "Sora"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Sora"
+                      ],
+                      "headline-lg-mobile": [
+                              "Sora"
+                      ]
+              },
+              "fontSize": {
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body { background-color: #F8FAFC; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.05);
+        }
+        .deep-ambient-shadow {
+            box-shadow: 0 10px 15px -3px rgba(2, 6, 23, 0.05), 0 4px 6px -4px rgba(2, 6, 23, 0.05);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width bg-[#020617] text-on-primary flex flex-col py-8 px-4 shadow-xl z-20">
+<div class="mb-8 px-4">
+<h1 class="font-headline-md text-headline-md text-on-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">bubble_chart</span>
+                Lumina Village
+            </h1>
+<p class="font-label-sm text-label-sm text-secondary-fixed-dim mt-1 ml-8">Super Admin</p>
+</div>
+<nav class="flex-1 overflow-y-auto space-y-6">
+<!-- Navigation items from JSON logic -->
+<div class="space-y-1">
+<div class="px-4 py-2 font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">Management</div>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-white/10 hover:text-white transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-xl font-label-md text-label-md shadow-[0_0_15px_rgba(0,135,58,0.3)]" href="#">
+<span class="material-symbols-outlined">location_city</span>
+                    Tenant Desa
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-white/10 hover:text-white transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Residents
+                </a>
+</div>
+<div class="space-y-1">
+<div class="px-4 py-2 font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">Platform</div>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-white/10 hover:text-white transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">hub</span>
+                    Services
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-white/10 hover:text-white transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+                    Analytics
+                </a>
+</div>
+<div class="space-y-1">
+<div class="px-4 py-2 font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">System</div>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-white/10 hover:text-white transition-colors rounded-xl font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</div>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/10">
+<button class="w-full flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-white/10 hover:text-white transition-colors rounded-xl font-label-md text-label-md">
+<span class="material-symbols-outlined">support_agent</span>
+                Support Center
+            </button>
+<button class="w-full flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-error hover:text-on-error transition-colors rounded-xl font-label-md text-label-md mt-2">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </button>
+</div>
+</aside>
+<!-- Top Navbar -->
+<header class="fixed top-0 right-0 h-16 w-[calc(100%-280px)] bg-white/80 backdrop-blur-md border-b border-outline-variant shadow-sm z-10 flex justify-between items-center px-container-padding transition-all duration-300">
+<div class="flex items-center w-full max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-body-sm transition-all text-on-surface placeholder:text-on-surface-variant/50" placeholder="Cari desa, ID, atau admin..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant">
+<div class="text-right hidden md:block">
+<p class="font-label-md text-label-md text-on-surface">Admin User</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Super Administrator</p>
+</div>
+<img alt="Admin Avatar" class="w-10 h-10 rounded-full border border-outline-variant shadow-sm" data-alt="A professional headshot of a female administrator used as a profile avatar in a digital interface, softly lit against a neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZqZN-bQtEYUpGLXXysCOuk6Y4Y_zFpmRM7TlZrAQiTqneeA-FCdgjALlcsdust8SPraky0cQk6mCJKIC4jGPjSqyzQi-EWrIDy2PFLO0icrSVtzQg0SviNNAZfIGbldrro_zMcIQfusS23gr43hYNb9LE8Cln09KwC-1eb4scHzW8tSPLyddc1vTJMmTlBW4JDGtRSkF0fBuJlpF1USYXtTyYKa6BPb_iLhA2GMlR5zF7f9B0E51JWNx8x2XyVVO4szZ1a27V7Zs"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-sidebar-width pt-24 px-container-padding pb-12 max-w-max-content-width">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Manajemen Tenant Desa</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-2xl">Kelola dan pantau seluruh instansi desa dalam ekosistem Lumina.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-xl border border-outline-variant bg-surface text-on-surface hover:bg-surface-container transition-colors font-label-md text-label-md flex items-center gap-2 deep-ambient-shadow">
+<span class="material-symbols-outlined text-lg">download</span>
+                    Ekspor Data
+                </button>
+<button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-[#22c55e] text-on-primary hover:opacity-90 transition-opacity font-label-md text-label-md flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-lg">add</span>
+                    Tambah Desa
+                </button>
+</div>
+</div>
+<!-- Metric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Card 1 -->
+<div class="glass-panel rounded-[24px] p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-3 bg-surface-container rounded-xl">
+<span class="material-symbols-outlined text-primary">corporate_fare</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f0fdf4] text-primary font-label-sm text-label-sm border border-[#dcfce7]">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12%
+                    </span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1 relative z-10">Total Desa Terdaftar</p>
+<p class="font-headline-lg text-headline-lg text-on-surface relative z-10">1,248</p>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel rounded-[24px] p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/20 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-3 bg-surface-container rounded-xl">
+<span class="material-symbols-outlined text-primary">add_home</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f0fdf4] text-primary font-label-sm text-label-sm border border-[#dcfce7]">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +34%
+                    </span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1 relative z-10">Desa Baru (Bulan Ini)</p>
+<p class="font-headline-lg text-headline-lg text-on-surface relative z-10">86</p>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel rounded-[24px] p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary-container/10 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-3 bg-surface-container rounded-xl">
+<span class="material-symbols-outlined text-primary">group_add</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> Stable
+                    </span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1 relative z-10">Tingkat Retensi</p>
+<p class="font-headline-lg text-headline-lg text-on-surface relative z-10">98.5%</p>
+</div>
+</div>
+<!-- Main Content Area: List/Table -->
+<div class="bg-white rounded-[24px] border border-[#F1F5F9] deep-ambient-shadow overflow-hidden">
+<!-- Toolbar -->
+<div class="p-6 border-b border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-[#F1F5F9] border-transparent rounded-xl py-2.5 pl-10 pr-4 focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-body-sm transition-all text-on-surface" placeholder="Cari nama desa, domain..." type="text"/>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<div class="relative">
+<select class="appearance-none bg-[#F1F5F9] border-transparent rounded-xl py-2.5 pl-4 pr-10 focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary font-label-sm text-label-sm text-on-surface cursor-pointer w-full">
+<option value="">Semua Status</option>
+<option value="active">Aktif</option>
+<option value="pending">Menunggu</option>
+<option value="suspended">Ditangguhkan</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-[#F1F5F9] border-transparent rounded-xl py-2.5 pl-4 pr-10 focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary font-label-sm text-label-sm text-on-surface cursor-pointer w-full">
+<option value="">Semua Paket</option>
+<option value="enterprise">Enterprise</option>
+<option value="premium">Premium</option>
+<option value="standard">Standard</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Nama Desa / Domain</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Provinsi</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Paket</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Warga</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant bg-white">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary font-headline-sm text-headline-sm">
+                                        M
+                                    </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Desa Margahayu</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">margahayu.desa.id</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Jawa Barat</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f0fdf4] border border-[#dcfce7] text-primary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                    Aktif
+                                </span>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Enterprise</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">4,250</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary p-2 rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant font-headline-sm text-headline-sm">
+                                        S
+                                    </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Desa Sukamakmur</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">sukamakmur.desa.id</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Jawa Tengah</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fefce8] border border-[#fef08a] text-[#ca8a04] font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span>
+                                    Menunggu
+                                </span>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Premium</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">-</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary p-2 rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary font-headline-sm text-headline-sm">
+                                        P
+                                    </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Desa Padasuka</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">padasuka.desa.id</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Banten</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f0fdf4] border border-[#dcfce7] text-primary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                    Aktif
+                                </span>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Standard</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">1,820</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary p-2 rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center text-on-error-container font-headline-sm text-headline-sm">
+                                        K
+                                    </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Desa Karanganyar</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">karanganyar.desa.id</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Jawa Timur</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container border border-error/20 text-on-error-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                    Ditangguhkan
+                                </span>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Standard</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">2,100</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary p-2 rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Menampilkan 1-4 dari 1,248 desa</p>
+<div class="flex gap-1">
+<button class="p-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center">2</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-on-surface-variant">...</span>
+<button class="p-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

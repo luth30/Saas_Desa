@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#bdcac1",
+                    "surface-variant": "#d3e4fe",
+                    "on-background": "#0b1c30",
+                    "surface-container": "#e5eeff",
+                    "primary-container": "#00873a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#006b2c",
+                    "outline": "#6e7b6c",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "tertiary": "#535f58",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-container": "#6b7770",
+                    "on-secondary-container": "#5c647a",
+                    "on-tertiary-fixed": "#131e19",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#bdcaba",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#3e4943",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-high": "#dce9ff",
+                    "secondary": "#565e74",
+                    "on-surface": "#0b1c30",
+                    "secondary-container": "#dae2fd",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "surface-tint": "#006e2d",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#005320",
+                    "inverse-primary": "#62df7d",
+                    "on-tertiary-container": "#f5fff7",
+                    "primary-fixed-dim": "#62df7d",
+                    "on-secondary-fixed": "#131b2e",
+                    "tertiary-fixed": "#d9e6dd",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#002109",
+                    "background": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-container": "#f7fff2",
+                    "secondary-fixed": "#dae2fd",
+                    "inverse-surface": "#213145",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-fixed": "#7ffc97",
+                    "on-surface-variant": "#3e4a3d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "base": "8px",
+                    "sidebar-width": "280px",
+                    "max-content-width": "1440px",
+                    "container-padding": "32px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "headline-lg-mobile": ["Sora"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Sora"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Sora"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #F8FAFC; color: #0b1c30; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+        }
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #020617 0%, #0b1c30 100%);
+        }
+        .emerald-gradient {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width sidebar-gradient flex flex-col py-base shadow-2xl shadow-on-background/50 z-50">
+<div class="px-6 py-8">
+<h1 class="text-headline-md font-headline-md font-bold text-on-primary-container">Lumina Village</h1>
+<p class="text-label-sm text-surface-variant/60 tracking-wider mt-1">Super Admin Console</p>
+</div>
+<nav class="flex-grow space-y-2 mt-4 overflow-y-auto">
+<a class="flex items-center gap-4 text-surface-variant hover:text-on-primary px-4 py-3 mx-4 hover:bg-primary/10 transition-colors duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-surface-variant hover:text-on-primary px-4 py-3 mx-4 hover:bg-primary/10 transition-colors duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">router</span>
+<span class="font-label-md text-label-md">Infrastructure</span>
+</a>
+<a class="flex items-center gap-4 bg-primary text-on-primary rounded-xl px-4 py-3 mx-4 scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined">language</span>
+<span class="font-label-md text-label-md">Platform Settings</span>
+</a>
+<a class="flex items-center gap-4 text-surface-variant hover:text-on-primary px-4 py-3 mx-4 hover:bg-primary/10 transition-colors duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Resident Management</span>
+</a>
+<a class="flex items-center gap-4 text-surface-variant hover:text-on-primary px-4 py-3 mx-4 hover:bg-primary/10 transition-colors duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Civic Analytics</span>
+</a>
+<a class="flex items-center gap-4 text-surface-variant hover:text-on-primary px-4 py-3 mx-4 hover:bg-primary/10 transition-colors duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span class="font-label-md text-label-md">Service Requests</span>
+</a>
+</nav>
+<div class="px-4 py-6 border-t border-white/10">
+<div class="flex items-center gap-4 px-4 py-3 mb-4 rounded-xl bg-white/5">
+<img alt="Lumina Village Admin Profile" class="w-10 h-10 rounded-lg object-cover" data-alt="Professional portrait of a senior tech administrator in a modern office, wearing professional attire with soft bokeh background lighting, cool tones, and a highly detailed corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz3TF4nNIs-jSANZrujRsu6HWvY0Ewb9mKjdQMhZIt2BnIxTUHvyRCSk1leTkh3yGTBBLes2rmJxXF1x71HkCH9MAgORxuv37qShQhFiCcR5zLvDFl6lLHmll5Mv2yWNxo7RM6W101a5i1_uCIx6_8z6ajqIuA0Igu30rFQ6V4AKrpdhLtor8DmMvo-STDPVhvWiBa7e4GbBkFSTGtJ8xYb_cKr6D_kyPQHFMBMYiuTCtkIs0VAz-Rofzal2GOEIqFqAX8_lyWVRM"/>
+<div>
+<p class="text-label-md font-bold text-on-primary">Admin Profile</p>
+<p class="text-label-sm text-surface-variant/40">Super Admin</p>
+</div>
+</div>
+<a class="flex items-center gap-4 text-surface-variant hover:text-on-primary px-4 py-2 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-4 text-surface-variant hover:text-on-primary px-4 py-2 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-20 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 flex justify-between items-center px-container-padding z-40">
+<div class="flex items-center gap-8">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Manajemen Domain</h2>
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Network Health</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Security Logs</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 w-64 focus:ring-2 focus:ring-primary/20 transition-all font-body-sm text-body-sm" placeholder="Cari desa atau domain..." type="text"/>
+</div>
+<button class="hover:bg-surface-container-high/50 rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high/50 rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<button class="emerald-gradient text-white px-6 py-2.5 rounded-xl font-label-md text-label-md shadow-lg shadow-primary/20 hover:translate-y-[-1px] active:scale-95 transition-all">
+                Deploy Update
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width pt-20 min-h-screen">
+<div class="max-w-max-content-width mx-auto p-container-padding">
+<!-- Page Header -->
+<div class="mb-10">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Manajemen Domain</h1>
+<p class="font-body-md text-body-md text-secondary mt-2">Kelola konfigurasi domain, SSL, dan DNS untuk seluruh instansi desa.</p>
+</div>
+<!-- Metric Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-10">
+<div class="glass-card p-6 rounded-[24px] relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-all"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-label-md text-secondary uppercase tracking-wider">Total Domain Aktif</p>
+<h3 class="text-display-lg font-display-lg mt-2">128</h3>
+<p class="text-body-sm text-primary flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+                                12 ditambahkan bulan ini
+                            </p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">language</span>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-[24px] relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-error/5 rounded-full blur-2xl group-hover:bg-error/10 transition-all"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-label-md text-secondary uppercase tracking-wider">SSL Segera Berakhir</p>
+<h3 class="text-display-lg font-display-lg mt-2">04</h3>
+<p class="text-body-sm text-error flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+                                Perlu diperpanjang dalam 7 hari
+                            </p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-[24px] relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary/5 rounded-full blur-2xl group-hover:bg-tertiary/10 transition-all"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-label-md text-secondary uppercase tracking-wider">Masalah DNS</p>
+<h3 class="text-display-lg font-display-lg mt-2">02</h3>
+<p class="text-body-sm text-secondary flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[18px]">info</span>
+                                Sedang dalam sinkronisasi
+                            </p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dns</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Management Table Container -->
+<div class="glass-card rounded-[24px] overflow-hidden border border-outline-variant/20">
+<div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface-bright/50">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-lg">filter_list</span>
+<select class="pl-10 pr-8 py-2.5 bg-white border border-outline-variant/30 rounded-xl font-label-md text-label-md focus:ring-2 focus:ring-primary/20 appearance-none">
+<option>Semua Status</option>
+<option>Aktif</option>
+<option>Expiring</option>
+<option>Pending</option>
+</select>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-lg">sort</span>
+<select class="pl-10 pr-8 py-2.5 bg-white border border-outline-variant/30 rounded-xl font-label-md text-label-md focus:ring-2 focus:ring-primary/20 appearance-none">
+<option>Terbaru</option>
+<option>Abjad</option>
+<option>Masa Berlaku</option>
+</select>
+</div>
+</div>
+<button class="emerald-gradient text-white flex items-center gap-2 px-6 py-2.5 rounded-xl font-label-md text-label-md shadow-lg shadow-primary/20 hover:shadow-xl transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+                        Tambah Domain Baru
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/30 border-y border-outline-variant/10">
+<th class="px-6 py-4 font-label-md text-label-md text-secondary">NAMA DESA</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary">DOMAIN</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary">STATUS SSL</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary">DNS RECORD</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary text-right">AKSI</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">SV</div>
+<span class="font-label-md text-label-md">Suka Vinaya</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-body-md text-body-md text-on-surface">sukavinaya.village.id</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-body-sm text-primary font-medium">Active (324 Hari)</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-primary-container/10 text-primary-container px-3 py-1 rounded-full text-label-sm font-semibold">Verified</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-secondary hover:text-primary transition-colors p-2 rounded-lg hover:bg-surface-container-high/50">
+<span class="material-symbols-outlined">settings_ethernet</span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors p-2 rounded-lg hover:bg-surface-container-high/50">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold text-xs">MB</div>
+<span class="font-label-md text-label-md">Maju Bersama</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-body-md text-body-md text-on-surface">majubersama.village.id</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-body-sm text-error font-medium">Expiring (6 Hari)</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-primary-container/10 text-primary-container px-3 py-1 rounded-full text-label-sm font-semibold">Verified</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-error hover:bg-error/10 px-4 py-2 rounded-lg text-label-sm font-bold transition-all">Renew Now</button>
+<button class="text-secondary hover:text-primary transition-colors p-2 rounded-lg hover:bg-surface-container-high/50">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary font-bold text-xs">DH</div>
+<span class="font-label-md text-label-md">Dharma Husada</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-body-md text-body-md text-on-surface">dharmahusada.id</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<span class="text-body-sm text-secondary font-medium">Not Configured</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container-highest/50 text-secondary px-3 py-1 rounded-full text-label-sm font-semibold">Pending</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-secondary hover:text-primary transition-colors p-2 rounded-lg hover:bg-surface-container-high/50">
+<span class="material-symbols-outlined">settings_ethernet</span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors p-2 rounded-lg hover:bg-surface-container-high/50">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">GK</div>
+<span class="font-label-md text-label-md">Gunung Kidul</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-body-md text-body-md text-on-surface">gunungkidul.desa.id</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-body-sm text-primary font-medium">Active (182 Hari)</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-primary-container/10 text-primary-container px-3 py-1 rounded-full text-label-sm font-semibold">Verified</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-secondary hover:text-primary transition-colors p-2 rounded-lg hover:bg-surface-container-high/50">
+<span class="material-symbols-outlined">settings_ethernet</span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors p-2 rounded-lg hover:bg-surface-container-high/50">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-surface-bright border-t border-outline-variant/10 flex items-center justify-between">
+<p class="text-body-sm text-secondary">Menampilkan 4 dari 128 domain terdaftar</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline-variant/30 hover:bg-white transition-all text-secondary">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-white font-label-md">1</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline-variant/30 hover:bg-white transition-all text-secondary">2</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline-variant/30 hover:bg-white transition-all text-secondary">3</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline-variant/30 hover:bg-white transition-all text-secondary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- DNS Health Background Illustration Pattern -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="glass-card p-8 rounded-[32px] overflow-hidden relative min-h-[240px] flex flex-col justify-end">
+<img alt="Network Visualization" class="absolute inset-0 w-full h-full object-cover opacity-20" data-alt="A futuristic digital representation of a global network with glowing nodes and data streams connecting across a dark sphere. The lighting is dominated by deep blues and vibrant emerald greens, creating a sense of high-tech connectivity and reliable infrastructure management. The atmosphere is sophisticated and visionary, perfectly aligning with a premium civic-tech brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOS_fEfDf_Eh9cNCvlyha3DZXALVtOqXJjhF9hB4_RGeBcbD0txKnneTjyPP2on9ogY_koZPkk64wRVrpUnc6yXaUoy2-d_k5SrxhjPtgmHR5EGPCZliz0QVMMOCTW7HHM1IMLlcmj3hm7VvfLoY1izgGtX-anyw8g7ms-efxyKntit6vnXs_GKHm2I977-nWy16T4zHxxlykbbQExqmg6NKgbnBnW73KvAtk2H4vKNwgW9WvW2QeI2ie5TcOqfkhlWfMWso6pSzY"/>
+<div class="relative z-10">
+<h4 class="text-headline-sm font-headline-sm mb-2">Automated DNS Audit</h4>
+<p class="text-body-md text-secondary max-w-sm">Sistem kami melakukan pengecekan DNS secara berkala setiap 1 jam untuk memastikan uptime 99.9%.</p>
+<button class="mt-4 text-primary font-label-md flex items-center gap-2 group">
+                            Pelajari Selengkapnya
+                            <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="glass-card p-8 rounded-[32px] overflow-hidden relative min-h-[240px] flex flex-col justify-end">
+<img alt="Security Visualization" class="absolute inset-0 w-full h-full object-cover opacity-20" data-alt="Close-up of a high-security digital interface showing cryptographic lock icons and clean, minimalist data lines. The color palette features whites, light greys, and emerald green accents to symbolize safety and modern technology. The lighting is soft and professional, evoking a feeling of technological stewardship and enterprise-grade security." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcoUqfmKko3BqkUz4ylwFjJcuNXLGX3K69qcHLIVJHMfW9AHzkWZDJRiq6EEJ1nSluPCLMaJpk_vZ6I7lk4gZfHqiJSgG_GCkXuumuckatwgYTVzujLRrq4C004rrPOO0NIsqgTLQY3qdxQhUh66FoUrlaOg3hkUdtnC_cVVWcuyxdSYdQqD7FYWzSuCudNcvv6umOj9B6LsHg_LLtro92E8e-A66jbZQx3o4w32xcMna4G4LoAlrhPycBKYWsrjtn2IwnVNa7PKE"/>
+<div class="relative z-10">
+<h4 class="text-headline-sm font-headline-sm mb-2">Auto-Renew SSL Service</h4>
+<p class="text-body-md text-secondary max-w-sm">Semua domain yang terdaftar mendapatkan sertifikat SSL gratis dengan fitur perpanjangan otomatis.</p>
+<button class="mt-4 text-primary font-label-md flex items-center gap-2 group">
+                            Kelola Sertifikat
+                            <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction for hover states and transitions
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

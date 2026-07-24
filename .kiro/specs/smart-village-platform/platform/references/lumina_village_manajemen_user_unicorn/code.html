@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen User | Lumina Desa</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#00873a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#006b2c",
+                    "outline": "#6e7b6c",
+                    "tertiary": "#535f58",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "tertiary-fixed-dim": "#bdcac1",
+                    "surface-variant": "#d3e4fe",
+                    "on-background": "#0b1c30",
+                    "surface-container": "#e5eeff",
+                    "on-tertiary-fixed-variant": "#3e4943",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#cbdbf5",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#dce9ff",
+                    "secondary": "#565e74",
+                    "tertiary-container": "#6b7770",
+                    "on-tertiary-fixed": "#131e19",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#5c647a",
+                    "outline-variant": "#bdcaba",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface": "#f8f9ff",
+                    "surface-tint": "#006e2d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "on-primary-fixed-variant": "#005320",
+                    "inverse-primary": "#62df7d",
+                    "on-surface": "#0b1c30",
+                    "secondary-container": "#dae2fd",
+                    "on-primary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "tertiary-fixed": "#d9e6dd",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#002109",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-container": "#f7fff2",
+                    "secondary-fixed": "#dae2fd",
+                    "inverse-surface": "#213145",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-fixed": "#7ffc97",
+                    "on-surface-variant": "#3e4a3d",
+                    "on-tertiary-container": "#f5fff7",
+                    "primary-fixed-dim": "#62df7d",
+                    "on-secondary-fixed": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "max-content-width": "1440px",
+                    "container-padding": "32px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "sidebar-width": "280px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Sora"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f8f9ff; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #020617 0%, #0b1c30 100%);
+        }
+        .emerald-gradient {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body-md text-on-background antialiased overflow-x-hidden">
+<!-- Fixed SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-[#020617] border-r border-outline-variant/10 shadow-2xl shadow-secondary/20 flex flex-col py-6 z-50">
+<div class="px-6 mb-10">
+<h1 class="text-headline-md font-headline-md font-bold text-white tracking-tight">Lumina Desa</h1>
+<p class="text-label-sm font-label-sm text-secondary-fixed-dim/60 mt-1 uppercase tracking-widest">Super Admin Platform</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors duration-200 mx-2 hover:bg-white/5 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">dashboard</span>
+<span class="font-label-md text-label-md">Dasbor</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors duration-200 mx-2 hover:bg-white/5 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">router</span>
+<span class="font-label-md text-label-md">Infrastruktur</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors duration-200 mx-2 hover:bg-white/5 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">group</span>
+<span class="font-label-md text-label-md">Penduduk</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors duration-200 mx-2 hover:bg-white/5 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">account_balance</span>
+<span class="font-label-md text-label-md">Layanan Publik</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors duration-200 mx-2 hover:bg-white/5 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">payments</span>
+<span class="font-label-md text-label-md">Keuangan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors duration-200 mx-2 hover:bg-white/5 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">security</span>
+<span class="font-label-md text-label-md">Keamanan</span>
+</a>
+<!-- Active Tab: Pengaturan (Managing Users context) -->
+<a class="flex items-center gap-3 px-4 py-3 text-white bg-gradient-to-r from-primary to-primary-container rounded-xl mx-2 shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Pengaturan</span>
+</a>
+</nav>
+<div class="px-4 mt-auto mb-4">
+<button class="w-full emerald-gradient text-white py-3 rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">report</span>
+                Laporan Darurat
+            </button>
+</div>
+<div class="border-t border-white/10 pt-4 mt-2">
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors duration-200 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Bantuan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-rose-400 hover:text-rose-300 transition-colors duration-200 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Keluar</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-4 right-8 left-[312px] h-16 glass-card rounded-2xl flex justify-between items-center px-6 z-40 shadow-lg shadow-on-background/5">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-2 pl-10 pr-4 text-body-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Cari fitur, data, atau laporan..." type="text"/>
+</div>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Statistik</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Peta Citra</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Log Sistem</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-secondary hover:bg-surface-container-low rounded-lg transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-secondary hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined">translate</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-background leading-none">Ahmad Faisal</p>
+<p class="text-[10px] text-outline font-medium uppercase mt-1">Super Admin</p>
+</div>
+<img alt="Admin Avatar" class="w-10 h-10 rounded-full border-2 border-primary-container/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA47_bpE3aXxfNnHDgp-cZus-iLKHvKt-VMikNr0vhzvawc3xIMJBBLTUhjU5klR44aYzoa3ll2D-TnjgQQjGAmuVjJPAKdW4N1Lf9QUIOrw3_zsj-b382ZrbbKznqDBYRDA3tcHtITrxdHc5K8ZsGOk6PerC7sV7ZU8Jc9DX6U4jpmhIugWn3C6dW84ZPePaUbwzM-7NX4K42Fe28cpIC7e8QqdKVyYvIjEvC0dcBoNM1o60tHyQj9SyxzcEnsTSSLoS5-JsGlU1k"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-28 px-8 pb-12 min-h-screen">
+<div class="max-w-[1440px] mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Manajemen User</h2>
+<p class="font-body-md text-body-md text-secondary mt-1 max-w-2xl">Atur hak akses, peran, dan keamanan akun administrator sistem untuk menjaga integritas data desa.</p>
+</div>
+<button class="emerald-gradient text-white px-6 py-3 rounded-xl font-label-md text-label-md flex items-center gap-2 shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">person_add</span>
+                    Tambah User Baru
+                </button>
+</div>
+<!-- Stats Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-white p-6 rounded-[24px] border border-outline-variant/50 shadow-sm flex flex-col justify-between group hover:shadow-md transition-all">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">badge</span>
+</div>
+<span class="text-primary bg-primary/5 px-2 py-1 rounded-full text-[12px] font-bold">+12% Bulan Ini</span>
+</div>
+<div class="mt-4">
+<p class="text-secondary font-label-sm text-label-sm uppercase tracking-wide">Total Admin Aktif</p>
+<p class="text-[32px] font-bold text-on-background mt-1">24 User</p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-[24px] border border-outline-variant/50 shadow-sm flex flex-col justify-between group hover:shadow-md transition-all">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-secondary-container/50 rounded-2xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">history</span>
+</div>
+<div class="flex -space-x-2">
+<img alt="Active user 1" class="w-6 h-6 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFmH8pe4J7CYMZMMCYp2rYUYJ7GO10b6dIRxpUIHxrJAP_NWLZk1f5HjuMia482nMxPWcQnHtsv4dRMdSaUNreE15KPWZ0yPyy9jpIjsiKWoSvVUUowPTGHKhzghm6haddr0f-b6fvujHjGHcrOlhc46guILyq8khroiqi4mMc_QqYXJQReGp_4zW2vCeOiKjmIXsS--UsJwifornb3PuBFPB4_W3l1Vn6tkUmGy8ms6H2azzV7oqPkyVVqruK_9xWEFr8q54k1Bs"/>
+<img alt="Active user 2" class="w-6 h-6 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFbSMDPK02RQLMZN9236-EBXyk2w3Sxh26j_76nsPUdipMDwi6od_gNFU-K8SIaD-1k9Tvx8gBJXgj4ZFGxetgYNU1CRQjp0ruSkumk3bPcUMcHJwiDD4QPo7tvfNPG62yokb4Xzp4-bnHp0oQU25tMuwHOr1i24k1CS6IHpQbwg7OQ_FE35bgbGnUpsobmVaSejWNXchaDRrUbLYTtO-IQqoynBUp1cGe_rVTwKsovtiPGzKQiYJRNF29YD_dvfshZveutcxrGw8"/>
+<img alt="Active user 3" class="w-6 h-6 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZI72kYchM-RTKa1sPudS-r1OsGIqJojPkYwoaWVKsTgVRSh9CPahV01gJS4B_DGl1qk36DpdwclzimwXZx1exLSzAgeJSc8RZBLl2YDi-Wl5BqQOyXLG2F4EBob3LfLeX8TL_p1CXjiOeKpQPE-MtEist2iOnYVe9_ourAnFk4nj7k-ct4ecNJKKkLHXfPaKmTJ49tE-q_9NBxvvxA-rCieGsuZlYA8g4XiFg4rmZxgWMBQnPDfspaQRkKXt1-PWDUMOER0fuPZc"/>
+</div>
+</div>
+<div class="mt-4">
+<p class="text-secondary font-label-sm text-label-sm uppercase tracking-wide">Sesi Login Terkini</p>
+<p class="text-[32px] font-bold text-on-background mt-1">8 Online</p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-[24px] border border-outline-variant/50 shadow-sm flex flex-col justify-between group hover:shadow-md transition-all border-l-4 border-l-error">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-error-container/50 rounded-2xl flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">gpp_maybe</span>
+</div>
+<span class="text-error bg-error/5 px-2 py-1 rounded-full text-[12px] font-bold">Butuh Tindakan</span>
+</div>
+<div class="mt-4">
+<p class="text-secondary font-label-sm text-label-sm uppercase tracking-wide">Alert Keamanan</p>
+<p class="text-[32px] font-bold text-on-background mt-1">2 Percobaan</p>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white rounded-[24px] border border-outline-variant/50 shadow-sm overflow-hidden">
+<!-- Filters -->
+<div class="p-6 border-b border-outline-variant/30 flex flex-col lg:flex-row justify-between items-center gap-4">
+<div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl py-2 pl-10 pr-4 text-body-sm focus:ring-2 focus:ring-primary/20 outline-none" placeholder="Cari nama atau email..." type="text"/>
+</div>
+<select class="bg-surface-container-low border border-outline-variant/30 rounded-xl py-2 px-4 text-body-sm font-label-md text-secondary focus:ring-2 focus:ring-primary/20 outline-none w-full sm:w-auto">
+<option>Semua Role</option>
+<option>Super Admin</option>
+<option>Editor</option>
+<option>Viewer</option>
+</select>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 border border-outline-variant/30 rounded-xl hover:bg-surface-container-low transition-colors text-secondary">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 border border-outline-variant/30 rounded-xl hover:bg-surface-container-low transition-colors text-secondary">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Modern SaaS Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant/30">Nama User</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant/30">Role</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant/30">Email</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant/30">Status</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant/30">Last Login</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant/30 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Ahmad Faisal" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8BijHYO23DUzSy14SUujh-PEMI-DTWfi9tGyeiQlM_x-L4QCF60lSBlGNfwYDl4cwOVsyX1ciMPdhDgjTcU1wN_O1x_cyP-UdfMrXFE9G31m0zJ1fRJq5lYMS2xlJni9kpxEivPM12S2xvgn8pUlsDmfv__Olg9oObnjQo8WTAYJAiGK3m3SgFErQ4asyVSYh-jZyW43fcW0i1QInjupEdiX5lfv8ccn8Ft9Ac5UiDkepjJXnyokP7sRKaAgzVtZ7uFGHvhWee7w"/>
+<div>
+<p class="font-label-md text-on-background">Ahmad Faisal</p>
+<p class="text-body-sm text-outline">ID: ADM-001</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-[12px] font-bold">Super Admin</span>
+</td>
+<td class="px-6 py-4 text-body-sm text-secondary">faisal@luminadesa.id</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+<span class="text-body-sm font-medium text-primary">Aktif</span>
+</div>
+</td>
+<td class="px-6 py-4 text-body-sm text-secondary">2 menit yang lalu</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg border border-transparent hover:border-outline-variant/30 transition-all text-secondary">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 hover:bg-error/10 rounded-lg border border-transparent hover:border-error/20 transition-all text-error">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Siti Aminah" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-uSatwoWk__6guesmm-q_H_on-ixl0isbqElw7HSmzDoAgKVwrLncPOOS9_j2dzri70EbR7sK7pUWr5lBzwKvn-qAikv4yzsuA1O82wIsrIy4wzPmsOiaZaygauLHyeopDytEXs0sRmkYzv_UFU-Z88MFUUXGlS8KUAd-6FuB22QLzTwuo0ogpIGQmPocLjWM0DUZwnAdKHF1-rKhNzzktquQPs1Zf9bIuTPw4LQ0MD2lQi1iSc4Q1xsvDi4Vv8Cpqb8OTtvXl5o"/>
+<div>
+<p class="font-label-md text-on-background">Siti Aminah</p>
+<p class="text-body-sm text-outline">ID: ADM-024</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container text-secondary rounded-full text-[12px] font-bold">Editor</span>
+</td>
+<td class="px-6 py-4 text-body-sm text-secondary">siti.aminah@desa.go.id</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<span class="text-body-sm font-medium text-primary">Aktif</span>
+</div>
+</td>
+<td class="px-6 py-4 text-body-sm text-secondary">1 jam yang lalu</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg border border-transparent hover:border-outline-variant/30 transition-all text-secondary">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 hover:bg-error/10 rounded-lg border border-transparent hover:border-error/20 transition-all text-error">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Budi Santoso" class="w-10 h-10 rounded-full grayscale opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3qndAHtkveu7tGYVnSJaN6cWzUPvCIBSJjzmlpnDOVBZVTls_5wJcSGgVeKEHuWTJxKL82qd7_7lxm_KaTJhsDOTH3o1VTIIRR2mJKwhyYyV22bjVPFImDsSqtvibZ4iOEMLSsuclOgTaBGmScnppwtHDE66FFo7f15fAoJFgJQINlPQA7jN2yM44bCF6watBbmpP2909SWveZ1e8nqZoX55bvGiAshOx6L3ueFXfEFo9tQzjv3GOt9xc9l9q53hLBvgpl5DA4os"/>
+<div>
+<p class="font-label-md text-on-background">Budi Santoso</p>
+<p class="text-body-sm text-outline">ID: ADM-015</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container text-outline rounded-full text-[12px] font-bold">Viewer</span>
+</td>
+<td class="px-6 py-4 text-body-sm text-secondary">budi.san@outlook.com</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-outline-variant rounded-full"></span>
+<span class="text-body-sm font-medium text-outline">Non-aktif</span>
+</div>
+</td>
+<td class="px-6 py-4 text-body-sm text-secondary">3 hari yang lalu</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg border border-transparent hover:border-outline-variant/30 transition-all text-secondary">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 hover:bg-error/10 rounded-lg border border-transparent hover:border-error/20 transition-all text-error">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Dewi Lestari" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMkoFvQ5gNB66JuvoNIf9IK9Da5qw-WoB0mIPP0xaVT0zUwXEF5g3oHKJODd0MdcJpvVBcEJKPFfg8quJz2LoSwcaKq5-t3P77ifotgU2YfJezv1F1uZMF2cowDosY3n1NKtPLrG-9spTmebvAhBRZFE1bRLWyWXS-ORhwcnLUB3X7-DxfenHkHkp-ac4w-_8sxqJZjQZiY0vMhPRUrR9wANGXz-a8hKN7m13h5YOE6cAD6K1o_YKmF5AZ5iDxExDlfmjowka1Uqo"/>
+<div>
+<p class="font-label-md text-on-background">Dewi Lestari</p>
+<p class="text-body-sm text-outline">ID: ADM-088</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container text-secondary rounded-full text-[12px] font-bold">Editor</span>
+</td>
+<td class="px-6 py-4 text-body-sm text-secondary">dewi.lestari@gmail.com</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<span class="text-body-sm font-medium text-primary">Aktif</span>
+</div>
+</td>
+<td class="px-6 py-4 text-body-sm text-secondary">Baru saja</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg border border-transparent hover:border-outline-variant/30 transition-all text-secondary">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 hover:bg-error/10 rounded-lg border border-transparent hover:border-error/20 transition-all text-error">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 bg-surface-container-low/30 border-t border-outline-variant/30 flex justify-between items-center">
+<p class="text-body-sm text-secondary">Menampilkan <span class="font-bold text-on-background">4</span> dari <span class="font-bold text-on-background">24</span> user</p>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-white rounded-lg border border-outline-variant/30 transition-all text-outline disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 bg-primary text-white rounded-lg font-label-md shadow-md shadow-primary/20">1</button>
+<button class="w-10 h-10 hover:bg-white rounded-lg border border-transparent hover:border-outline-variant/30 transition-all font-label-md text-secondary">2</button>
+<button class="w-10 h-10 hover:bg-white rounded-lg border border-transparent hover:border-outline-variant/30 transition-all font-label-md text-secondary">3</button>
+<button class="p-2 hover:bg-white rounded-lg border border-outline-variant/30 transition-all text-secondary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Audit Log Preview (Asymmetric Layout element) -->
+<div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-white rounded-[24px] border border-outline-variant/50 p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-background">Log Aktivitas Keamanan</h3>
+<a class="text-primary font-label-md text-label-md hover:underline" href="#">Lihat Semua</a>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 p-4 hover:bg-surface-container-low/50 rounded-xl transition-colors border border-transparent hover:border-outline-variant/20">
+<div class="w-10 h-10 rounded-full bg-error/10 text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">block</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-background">Percobaan Login Gagal</p>
+<p class="text-body-sm text-secondary">User <span class="font-bold">admin_root</span> mencoba login dari IP 192.168.1.105 (Gagal 3x)</p>
+<p class="text-[12px] text-outline mt-1">Hari ini, 14:20 • Jakarta, Indonesia</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 hover:bg-surface-container-low/50 rounded-xl transition-colors border border-transparent hover:border-outline-variant/20">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-background">Perubahan Password</p>
+<p class="text-body-sm text-secondary"><span class="font-bold">Siti Aminah</span> berhasil memperbarui kata sandi sistem.</p>
+<p class="text-[12px] text-outline mt-1">Kemarin, 09:45 • Tangerang, Indonesia</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-[#020617] rounded-[24px] p-8 text-white flex flex-col justify-between relative overflow-hidden shadow-2xl">
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm mb-4">Butuh Bantuan?</h3>
+<p class="text-secondary-fixed-dim/80 text-body-sm leading-relaxed mb-6">Jika Anda memiliki kendala dalam mengatur hak akses atau peran pengguna, tim IT support Lumina siap membantu 24/7.</p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-primary-fixed">verified_user</span>
+                                Panduan Keamanan Akun
+                            </li>
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-primary-fixed">description</span>
+                                Dokumentasi Role API
+                            </li>
+</ul>
+</div>
+<button class="w-full bg-white/10 hover:bg-white/20 text-white py-3 rounded-xl border border-white/10 font-label-md text-label-md transition-all relative z-10">
+                        Hubungi IT Support
+                    </button>
+<!-- Background decorative element -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/20 blur-[60px] rounded-full"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB Suppression logic (Not rendered as per instructions for Details/Settings pages) -->
+<script>
+        // Micro-interactions and interactive elements
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.96)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = '';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+
+        // Search bar interaction
+        const searchInputs = document.querySelectorAll('input[type="text"]');
+        searchInputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('ring-2', 'ring-primary/20');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('ring-2', 'ring-primary/20');
+            });
+        });
+
+        // Dashboard/Nav Active State Highlighting logic is already applied via Tailwind in HTML
+    </script>
+</body></html>

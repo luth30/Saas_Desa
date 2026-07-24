@@ -1,0 +1,369 @@
+@import 'tailwindcss';
+
+/* Google Fonts: Sora (headings) + Inter (body) with font-display: swap */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../app/Livewire/**/*.php';
+@source '../../app/View/Components/**/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* ==========================================================================
+   DesaEtam Design Tokens (Super Admin Console + Admin Desa Dashboard)
+   Reference: .kiro/specs/smart-village-platform/platform/references/
+   ========================================================================== */
+
+@theme {
+    /* Typography */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* DesaEtam brand palette */
+    --color-canvas: #f8f9ff;
+    --color-navy-900: #050b14;
+    --color-navy-800: #0a1322;
+
+    --color-emerald-400: #34d399;
+    --color-emerald-500: #10b981;
+    --color-emerald-600: #059669;
+
+    /* Shadows */
+    --shadow-glass: 0 4px 30px rgba(0, 0, 0, 0.05);
+    --shadow-glow: 0 0 20px rgba(16, 185, 129, 0.4);
+    --shadow-card-hover: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+
+    /* ======================================================================
+       Public Website Design Tokens
+       ====================================================================== */
+
+    /* Public website shadows */
+    --shadow-glass-elevated: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-premium: 0 4px 20px -4px rgba(0, 0, 0, 0.04);
+    --shadow-premium-hover: 0 20px 60px -15px rgba(0, 0, 0, 0.12);
+    --shadow-hero-card: 0 8px 40px -8px rgba(0, 0, 0, 0.15);
+
+    /* Public website spacing */
+    --spacing-section: 6rem;
+    --spacing-section-sm: 4rem;
+
+    /* Public website border radius */
+    --radius-card: 1.25rem;
+    --radius-button: 0.75rem;
+
+    /* Keyframe animations */
+    --animate-fade-in-up: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    --animate-count-up: countUp 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    --animate-slide-down: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    --animate-bounce-chevron: bounceChevron 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   CSS Variables (consumed by component utility classes below)
+   ========================================================================== */
+
+:root {
+    /* Admin dashboard variables */
+    --bg-canvas: #f8f9ff;
+    --bg-sidebar-from: #050b14;
+    --bg-sidebar-to: #0a1322;
+    --accent-primary: #10b981;
+    --accent-strong: #059669;
+    --accent-soft: #34d399;
+    --text-primary: #0b1c30;
+    --text-muted: #64748b;
+    --border-subtle: rgba(226, 232, 240, 0.8);
+    --card-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.02);
+    --card-shadow-hover: 0 12px 30px -8px rgba(0, 0, 0, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    --sidebar-width: 280px;
+    --container-max: 1600px;
+
+    /* Public website tenant branding (overridden inline per tenant) */
+    --primary-color: #10b981;
+    --secondary-color: #059669;
+    --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --gradient-hero-overlay: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+    --gradient-section: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    --gradient-dark: linear-gradient(180deg, #111827 0%, #1f2937 100%);
+
+    /* Public website glassmorphism */
+    --glass-bg-light: rgba(255, 255, 255, 0.8);
+    --glass-bg-medium: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-border-light: rgba(255, 255, 255, 0.3);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Component utility classes
+   ========================================================================== */
+
+.sidebar-gradient {
+    background: linear-gradient(180deg, var(--bg-sidebar-from) 0%, var(--bg-sidebar-to) 100%);
+}
+
+.glass-panel {
+    background: var(--glass-bg-light);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.glass-panel-elevated {
+    background: var(--glass-bg-medium);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border-light);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.premium-card {
+    background: #ffffff;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+/* ==========================================================================
+   Public Website Utility Classes
+   ========================================================================== */
+
+/* Scroll-reveal: hidden by default, revealed by IntersectionObserver */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover lift effect for interactive cards */
+.hover-lift {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.12);
+}
+
+/* Hero section gradient overlay */
+.hero-overlay {
+    background: var(--gradient-hero-overlay);
+}
+
+/* Section background gradient */
+.section-gradient {
+    background: var(--gradient-section);
+}
+
+/* Primary gradient text */
+.gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Primary gradient background */
+.gradient-primary {
+    background: var(--gradient-primary);
+}
+
+.nav-item-active {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0) 100%);
+    border-left: 3px solid var(--accent-primary);
+    color: #fff;
+}
+
+.nav-item-active .material-symbols-outlined {
+    color: var(--accent-primary);
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.logo-glow {
+    animation: pulse-glow 3s infinite alternate;
+}
+
+@keyframes pulse-glow {
+    0% {
+        text-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+    }
+    100% {
+        text-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+    }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   Public Website Keyframe Animations
+   ========================================================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceChevron {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(10px);
+        opacity: 0.6;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Animation utility classes */
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+}
+
+.animate-count-up {
+    animation: countUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-down {
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bounce-chevron {
+    animation: bounceChevron 2s ease-in-out infinite;
+}
+
+.animate-fade-slide-up {
+    animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+}
+
+/* Animation delay utilities */
+.delay-100 {
+    animation-delay: 100ms;
+}
+.delay-200 {
+    animation-delay: 200ms;
+}
+.delay-300 {
+    animation-delay: 300ms;
+}
+.delay-400 {
+    animation-delay: 400ms;
+}
+.delay-500 {
+    animation-delay: 500ms;
+}
+.delay-600 {
+    animation-delay: 600ms;
+}
+.delay-700 {
+    animation-delay: 700ms;
+}
+.delay-800 {
+    animation-delay: 800ms;
+}
+.delay-1000 {
+    animation-delay: 1000ms;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Material Symbols Outlined defaults */
+.material-symbols-outlined {
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+}

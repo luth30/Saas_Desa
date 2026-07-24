@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Village Tenant Detail - Lumina Village</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#00873a",
+                      "surface": "#f8f9ff",
+                      "on-tertiary-fixed": "#131e19",
+                      "surface-tint": "#006e2d",
+                      "primary-fixed": "#7ffc97",
+                      "on-surface-variant": "#3e4a3d",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-bright": "#f8f9ff",
+                      "surface-variant": "#d3e4fe",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-fixed": "#131b2e",
+                      "tertiary-fixed-dim": "#bdcac1",
+                      "surface-container-high": "#dce9ff",
+                      "inverse-primary": "#62df7d",
+                      "tertiary": "#535f58",
+                      "surface-container-highest": "#d3e4fe",
+                      "inverse-surface": "#213145",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "error": "#ba1a1a",
+                      "outline-variant": "#bdcaba",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-primary-container": "#f7fff2",
+                      "on-primary": "#ffffff",
+                      "background": "#f8f9ff",
+                      "on-primary-fixed-variant": "#005320",
+                      "surface-container-low": "#eff4ff",
+                      "tertiary-fixed": "#d9e6dd",
+                      "secondary-fixed": "#dae2fd",
+                      "secondary-container": "#dae2fd",
+                      "tertiary-container": "#6b7770",
+                      "on-tertiary-fixed-variant": "#3e4943",
+                      "outline": "#6e7b6c",
+                      "surface-container": "#e5eeff",
+                      "primary": "#006b2c",
+                      "on-primary-fixed": "#002109",
+                      "error-container": "#ffdad6",
+                      "secondary": "#565e74",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#5c647a",
+                      "on-tertiary-container": "#f5fff7",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#cbdbf5",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-background": "#0b1c30",
+                      "primary-fixed-dim": "#62df7d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "2xl": "1.5rem"
+              },
+              "spacing": {
+                      "container-padding": "32px",
+                      "sidebar-width": "280px",
+                      "max-content-width": "1440px",
+                      "base": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Sora"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Sora"
+                      ],
+                      "headline-lg-mobile": [
+                              "Sora"
+                      ],
+                      "headline-md": [
+                              "Sora"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Sora"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .deep-ambient-shadow {
+            box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.05), 0 8px 10px -6px rgba(2, 6, 23, 0.01);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md text-body-md flex antialiased">
+<!-- SideNavBar (Predicted & Rendered strictly per JSON instructions) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-inverse-surface dark:bg-black text-primary dark:text-inverse-primary shadow-2xl flex flex-col py-8 px-4 transition-all duration-300 ease-in-out z-50 hidden md:flex">
+<!-- Brand -->
+<div class="flex items-center gap-4 px-4 mb-12">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">location_city</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-fixed">Lumina Village</h1>
+<p class="font-label-sm text-label-sm text-secondary-fixed-dim">Super Admin</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 space-y-2 font-headline-sm text-headline-sm font-label-md text-label-md">
+<!-- Active state semantic logic: This is a detail page for a village/infrastructure entity. "Infrastructure" is the closest match for a tenant detail view in a Super Admin context. -->
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary-fixed-dim bg-primary-container/20 rounded-lg transition-colors hover:bg-on-surface-variant/10" href="#">
+<span class="material-symbols-outlined">location_city</span>
+                Infrastructure
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">groups</span>
+                Residents
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">bolt</span>
+                Utilities
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">security</span>
+                Security
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<!-- Footer -->
+<div class="mt-auto space-y-2 pt-8 border-t border-secondary-fixed-dim/20 font-headline-sm text-headline-sm font-label-md text-label-md">
+<button class="w-full mb-6 bg-primary-container text-on-primary-container py-3 px-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Support Portal</button>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Sign Out
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-[280px] w-full min-h-screen flex flex-col">
+<!-- TopNavBar (Predicted & Rendered strictly per JSON instructions) -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-280px)] h-16 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-8 z-40 transition-all">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 text-on-surface rounded-full hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden sm:flex items-center bg-surface-container-lowest border border-outline-variant rounded-full px-4 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant w-64 outline-none" placeholder="Search infrastructure..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full transition-all scale-95 active:scale-90">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full transition-all scale-95 active:scale-90">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<div class="ml-4 w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md text-label-md overflow-hidden border-2 border-surface-container-lowest">
+<!-- Placeholder avatar -->
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 mt-16 p-container-padding max-w-[max-content-width] mx-auto w-full space-y-gutter overflow-y-auto">
+<!-- Breadcrumbs -->
+<nav class="flex items-center text-label-sm font-label-sm text-on-surface-variant gap-2">
+<a class="hover:text-primary transition-colors" href="#">Infrastructure</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Tenants</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Desa Digital Sukamaju</span>
+</nav>
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+<div>
+<div class="flex items-center gap-4 mb-2">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Desa Digital Sukamaju</h2>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#dcfce7] text-[#166534] font-label-sm text-label-sm border border-[#bbf7d0]">
+<span class="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse"></span>
+                            Active
+                        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">tag</span> Tenant ID: VIL-8842-DKI
+                    </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">edit</span> Edit
+                    </button>
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md border border-error-container text-error hover:bg-error-container/50 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">block</span> Suspend
+                    </button>
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md bg-gradient-to-r from-[#16a34a] to-[#22c55e] text-white hover:opacity-90 shadow-md shadow-[#16a34a]/20 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span> Login as Admin
+                    </button>
+</div>
+</div>
+<!-- Key Stats Cards (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/30 deep-ambient-shadow flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary-container/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant">Total Residents</p>
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">groups</span>
+</div>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface">12,450</h3>
+<p class="font-label-sm text-label-sm text-[#16a34a] mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +4.2% this month
+                        </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/30 deep-ambient-shadow flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary-container/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant">Active Services</p>
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">apps</span>
+</div>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface">8 / 12</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1">
+                            Modules deployed
+                        </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/30 deep-ambient-shadow flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary-container/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant">Revenue (MTD)</p>
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface">Rp 42.5M</h3>
+<p class="font-label-sm text-label-sm text-[#16a34a] mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12.5% vs last month
+                        </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/30 deep-ambient-shadow flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary-container/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant">Storage Usage</p>
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">cloud</span>
+</div>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface">45.2 GB</h3>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 mt-3 mb-1 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">45% of 100 GB quota</p>
+</div>
+</div>
+</div>
+<!-- Complex Layout Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Left Column: Tabs & Info -->
+<div class="lg:col-span-2 space-y-gutter">
+<!-- Glassmorphism Card for Main Info -->
+<div class="glass-panel rounded-2xl p-1 shadow-sm">
+<!-- Custom Tab Navigation -->
+<div class="flex items-center gap-1 p-1 bg-surface-container-low rounded-xl mb-4">
+<button class="flex-1 py-2 px-4 rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm transition-all text-center">Overview</button>
+<button class="flex-1 py-2 px-4 rounded-lg text-on-surface-variant hover:bg-surface-container-highest font-label-md text-label-md transition-all text-center">Subscription</button>
+<button class="flex-1 py-2 px-4 rounded-lg text-on-surface-variant hover:bg-surface-container-highest font-label-md text-label-md transition-all text-center">Infrastructure</button>
+</div>
+<!-- Tab Content: Overview -->
+<div class="p-5 bg-surface-container-lowest rounded-xl border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Profile Overview</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">
+                                Desa Digital Sukamaju is a pilot project for the Smart Village initiative in West Java, focusing on agricultural tech integration and transparent e-government services.
+                            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Location</p>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">location_on</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Kabupaten Bogor, West Java, Indonesia</p>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Head of Village</p>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">person</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Bpk. Ahmad Heryawan</p>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Primary Contact</p>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">mail</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">admin@sukamaju.desa.id</p>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Onboarding Date</p>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">calendar_today</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">March 12, 2023</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activities Table Card -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 deep-ambient-shadow overflow-hidden">
+<div class="p-6 border-b border-outline-variant/20 flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Recent Tenant Activities</h3>
+<button class="text-primary hover:text-surface-tint font-label-md text-label-md transition-colors flex items-center gap-1">
+                                View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant/20">
+<th class="p-4 font-medium">Event</th>
+<th class="p-4 font-medium">Module</th>
+<th class="p-4 font-medium">Date/Time</th>
+<th class="p-4 font-medium">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-lowest/50 transition-colors">
+<td class="p-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]">campaign</span>
+</div>
+                                            Mass Broadcast Sent
+                                        </td>
+<td class="p-4 text-on-surface-variant">E-Government</td>
+<td class="p-4 text-on-surface-variant">Today, 09:45 AM</td>
+<td class="p-4"><span class="px-2.5 py-1 rounded-full bg-primary-container/10 text-primary text-[11px] font-medium border border-primary-container/20">Success</span></td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-lowest/50 transition-colors">
+<td class="p-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+</div>
+                                            Data Backup Triggered
+                                        </td>
+<td class="p-4 text-on-surface-variant">System Core</td>
+<td class="p-4 text-on-surface-variant">Yesterday, 11:30 PM</td>
+<td class="p-4"><span class="px-2.5 py-1 rounded-full bg-primary-container/10 text-primary text-[11px] font-medium border border-primary-container/20">Success</span></td>
+</tr>
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="p-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error-container/50 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[16px]">report_problem</span>
+</div>
+                                            Payment Gateway Timeout
+                                        </td>
+<td class="p-4 text-on-surface-variant">Marketplace</td>
+<td class="p-4 text-on-surface-variant">Oct 24, 02:15 PM</td>
+<td class="p-4"><span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-[11px] font-medium border border-error-container">Failed</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: Analytics & Logs -->
+<div class="space-y-gutter">
+<!-- Subscription Status Mini-Card -->
+<div class="bg-gradient-to-br from-surface-container-lowest to-surface-container-low rounded-2xl p-6 border border-outline-variant/30 deep-ambient-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary-fixed/20 to-transparent rounded-bl-full pointer-events-none"></div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Subscription Plan</h3>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="font-headline-lg text-headline-lg text-primary">Premium</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded">Tier 3</span>
+</div>
+<div class="space-y-3 font-body-sm text-body-sm text-on-surface-variant mb-6">
+<div class="flex justify-between items-center border-b border-outline-variant/10 pb-2">
+<span>Custom Domain</span>
+<span class="text-on-surface font-medium">sukamaju.desa.id</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant/10 pb-2">
+<span>Expiry Date</span>
+<span class="text-on-surface font-medium">Dec 31, 2024</span>
+</div>
+<div class="flex justify-between items-center">
+<span>Auto-renew</span>
+<span class="text-primary font-medium flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">check_circle</span> Enabled</span>
+</div>
+</div>
+<button class="w-full py-2 rounded-lg border border-primary text-primary hover:bg-primary/5 font-label-md text-label-md transition-colors">Manage Billing</button>
+</div>
+<!-- Analytics Widget placeholder -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/30 deep-ambient-shadow">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Resident Engagement</h3>
+<!-- Decorative Chart Area -->
+<div class="h-40 w-full relative flex items-end justify-between gap-2 pt-6 border-b border-outline-variant/20 pb-1">
+<!-- Faux chart bars -->
+<div class="w-full bg-primary-container/20 rounded-t-md h-[40%] hover:bg-primary-container/40 transition-colors relative group">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-inverse-on-surface px-1.5 rounded">Mon</span>
+</div>
+<div class="w-full bg-primary-container/30 rounded-t-md h-[60%] hover:bg-primary-container/50 transition-colors relative group">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-inverse-on-surface px-1.5 rounded">Tue</span>
+</div>
+<div class="w-full bg-primary-container/20 rounded-t-md h-[35%] hover:bg-primary-container/40 transition-colors relative group"></div>
+<div class="w-full bg-primary-container/60 rounded-t-md h-[80%] hover:bg-primary-container/70 transition-colors relative group"></div>
+<div class="w-full bg-primary-container/40 rounded-t-md h-[55%] hover:bg-primary-container/50 transition-colors relative group"></div>
+<div class="w-full bg-primary rounded-t-md h-[95%] hover:opacity-90 transition-opacity relative group shadow-[0_0_10px_rgba(22,163,74,0.3)]">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity bg-inverse-surface text-inverse-on-surface px-1.5 rounded">Sat</span>
+</div>
+<div class="w-full bg-primary-container/80 rounded-t-md h-[70%] hover:bg-primary-container/90 transition-colors relative group"></div>
+<!-- decorative line -->
+<svg class="absolute top-0 left-0 w-full h-full pointer-events-none" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,70 Q20,40 40,75 T80,20 L100,30" fill="none" stroke="rgba(22,163,74,0.5)" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex justify-between mt-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>Last 7 Days</span>
+<span class="text-primary font-medium">High</span>
+</div>
+</div>
+<!-- Admin Logs -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/30 deep-ambient-shadow">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Super Admin Logs</h3>
+<div class="relative pl-4 space-y-4 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant/20">
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-primary border-2 border-surface-container-lowest"></div>
+<p class="font-body-sm text-body-sm text-on-surface">Storage quota increased to 100GB</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">by System Admin • Oct 20, 2023</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant border-2 border-surface-container-lowest"></div>
+<p class="font-body-sm text-body-sm text-on-surface">Domain SSL renewed</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">by Auto-System • Oct 15, 2023</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant border-2 border-surface-container-lowest"></div>
+<p class="font-body-sm text-body-sm text-on-surface">Module 'Marketplace' activated</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">by Budi (Tenant) • Sep 02, 2023</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

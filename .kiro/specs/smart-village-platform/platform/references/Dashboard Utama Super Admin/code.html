@@ -1,0 +1,678 @@
+<!DOCTYPE html><html lang="id" style=""><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lumina Village - Ringkasan Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#bdcac1",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-surface": "#213145",
+                        "background": "#f8f9ff",
+                        "surface-tint": "#006e2d",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#005320",
+                        "on-surface-variant": "#3e4a3d",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#62df7d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "tertiary-container": "#6b7770",
+                        "on-tertiary-fixed": "#131e19",
+                        "tertiary": "#535f58",
+                        "surface-container": "#e5eeff",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#dae2fd",
+                        "on-background": "#0b1c30",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-fixed": "#d9e6dd",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed": "#7ffc97",
+                        "on-primary-fixed": "#002109",
+                        "on-surface": "#0b1c30",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "surface-container-low": "#eff4ff",
+                        "primary-container": "#00873a",
+                        "on-primary-container": "#f7fff2",
+                        "primary": "#006b2c",
+                        "outline": "#6e7b6c",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#565e74",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary-fixed-variant": "#3e4943",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bdcaba",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed-dim": "#62df7d",
+                        "navy-900": "#050B14",
+                        "navy-800": "#0A1322",
+                        "emerald-400": "#34d399",
+                        "emerald-500": "#10b981",
+                        "emerald-600": "#059669",
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Sora"],
+                        "headline-sm": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Sora"]
+                    },
+                    boxShadow: {
+                        'glass': '0 4px 30px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 20px rgba(16, 185, 129, 0.4)',
+                        'card-hover': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f8f9ff; }
+        
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #050B14 0%, #0A1322 100%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-item-active {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0) 100%);
+            border-left: 3px solid #10b981;
+            color: #fff;
+        }
+
+        .nav-item-active i {
+            color: #10b981;
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .premium-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.08);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        /* Animated background pattern for stats */
+        .stat-card-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .logo-glow {
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { text-shadow: 0 0 10px rgba(16, 185, 129, 0.2); }
+            100% { text-shadow: 0 0 20px rgba(16, 185, 129, 0.6); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Animations */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-slide-up {
+            animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes fillProgress {
+            from { width: 0; }
+        }
+        .progress-animate {
+            animation: fillProgress 1.5s ease-out forwards;
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+    </style>
+</head>
+<body class="text-on-surface antialiased flex">
+<!-- Premium Sidebar -->
+<nav class="hidden md:flex fixed left-0 top-0 h-screen w-sidebar-width sidebar-gradient text-white shadow-xl z-50 overflow-hidden" style="width: 280px; z-index: 50;">
+<!-- Decorative subtle glow -->
+<div class="absolute top-0 left-0 w-full h-32 bg-emerald-500/10 blur-[50px] pointer-events-none"></div>
+<div class="flex flex-col h-full py-6 w-full relative z-10">
+<!-- Branding -->
+<div class="px-6 mb-10 flex items-center gap-4 animate-fade-slide-up">
+<div class="relative">
+<img alt="Lumina Logo" class="w-10 h-10 rounded-xl object-cover ring-2 ring-emerald-500/30 p-0.5 bg-navy-800" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaPDqdNkgx1d8WHp5TvY3hGITQSh9jAY87xHhAJ2FL0SLb-IWiurmC6ts3O9DpqOJpMnfVOVe0qEy49r6zmQ9gIAU98K3fGfnFV1WGAPfZqzs1F14zfP72qC7FDeqB6BSHv4vgzV5uhMLEB6OvkCEwT5nyeahDX3H1rPzIWAvgXztgmj7WdPI1EoFcxbtn4FNQcw6psMO-V__GugnJPNrukZQcBNiD5sMVCscRWBCkFwE_twzzWc1GMlRzCCdQexMJzAebRqEMC-g">
+<div class="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full border-2 border-navy-900 shadow-glow"></div>
+</div>
+<div>
+<h1 class="font-headline-md text-xl font-bold tracking-tight logo-glow text-white">Desa<span style="color: rgb(52, 211, 153); caret-color: rgb(52, 211, 153);" class="">Etam</span></h1>
+<p class="font-label-sm text-[10px] uppercase tracking-widest text-slate-400 mt-0.5">SaaS Super Admin</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 space-y-8 pb-10">
+<!-- Dashboard Main -->
+<a class="nav-item-active rounded-lg px-4 py-3 flex items-center gap-3 transition-all duration-200 animate-fade-slide-up" href="#">
+<span class="material-symbols-outlined text-[20px] &lt;i&gt;" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<!-- MANAGEMENT Section -->
+<div class="animate-fade-slide-up delay-100">
+<h3 class="px-4 text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-3">Management</h3>
+<div class="space-y-1">
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">storefront</span>
+<span class="font-medium text-sm">Tenant Desa</span>
+</a>
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">language</span>
+<span class="font-medium text-sm">Manajemen Domain</span>
+</a>
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">payments</span>
+<span class="font-medium text-sm">Langganan</span>
+</a>
+</div>
+</div>
+<!-- PLATFORM Section -->
+<div class="animate-fade-slide-up delay-200">
+<h3 class="px-4 text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2">
+                        Platform
+                        <div class="h-px bg-slate-800 flex-1"></div>
+</h3>
+<div class="space-y-1">
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">analytics</span>
+<span class="font-medium text-sm">Analitik</span>
+</a>
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">group</span>
+<span class="font-medium text-sm">Manajemen User</span>
+</a>
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">extension</span>
+<span class="font-medium text-sm">Manajemen Fitur</span>
+</a>
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">storage</span>
+<span class="font-medium text-sm">Monitoring Storage</span>
+</a>
+</div>
+</div>
+<!-- SYSTEM Section -->
+<div class="animate-fade-slide-up delay-300">
+<h3 class="px-4 text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2">
+                        System
+                        <div class="h-px bg-slate-800 flex-1"></div>
+</h3>
+<div class="space-y-1">
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">campaign</span>
+<span class="font-medium text-sm">Siaran Pengumuman</span>
+</a>
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">terminal</span>
+<span class="font-medium text-sm">Log Sistem</span>
+</a>
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">security</span>
+<span class="font-medium text-sm">Backup &amp; Keamanan</span>
+</a>
+<a class="text-slate-400 hover:text-white rounded-lg px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-emerald-400 transition-colors">settings</span>
+<span class="font-medium text-sm">Pengaturan</span>
+</a>
+</div>
+</div>
+</div>
+<div class="px-6 mt-auto pt-6 border-t border-slate-800/50 animate-fade-slide-up delay-400">
+<button class="w-full py-2.5 px-4 rounded-xl border border-slate-700 bg-slate-800/30 text-slate-300 hover:text-white hover:border-emerald-500/50 hover:bg-emerald-500/10 transition-all flex items-center justify-center gap-2 font-medium text-sm shadow-sm backdrop-blur-md">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+                    Portal Bantuan
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-sidebar-width min-h-screen relative overflow-x-hidden bg-slate-50/50" style="margin-left: 280px; width: calc(100% - 280px);">
+<!-- Top Navbar (Floating Glass) -->
+<header class="hidden md:flex fixed top-0 right-0 w-[calc(100%-280px)] h-20 z-40 px-8 py-4 pointer-events-none" style="width: calc(100% - 280px); left: 280px;">
+<div class="glass-panel w-full h-full rounded-2xl flex justify-between items-center px-6 pointer-events-auto border-white/40">
+<!-- Breadcrumb -->
+<div class="flex items-center gap-3">
+<div class="p-2 bg-emerald-50 rounded-lg text-emerald-600">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+</div>
+<div>
+<span class="font-headline-sm text-sm font-semibold text-slate-800">Dashboard Etam</span>
+<p class="text-xs text-slate-500">Ringkasan Sistem</p>
+</div>
+</div>
+<!-- Center Search -->
+<div class="flex-1 max-w-md mx-8 relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100/50 border-transparent focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:bg-white transition-all text-sm placeholder:text-slate-400 font-medium" placeholder="Cari tenant, domain, atau fitur..." type="text">
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1">
+<kbd class="hidden sm:inline-block border border-slate-200 rounded px-1.5 text-[10px] font-semibold text-slate-400">⌘</kbd>
+<kbd class="hidden sm:inline-block border border-slate-200 rounded px-1.5 text-[10px] font-semibold text-slate-400">K</kbd>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<button class="hover:bg-slate-100 text-slate-500 transition-all p-2 rounded-xl cursor-pointer relative">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
+</button>
+</div>
+<div class="h-8 w-px bg-slate-200 mx-1"></div>
+<button class="bg-emerald-600 text-white px-5 py-2.5 rounded-xl hover:bg-emerald-500 hover:shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-0.5 transition-all font-semibold text-sm shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Tambah Desa
+                    </button>
+<div class="ml-2 relative group cursor-pointer">
+<img alt="Profile" class="w-10 h-10 rounded-xl border-2 border-white object-cover shadow-sm group-hover:border-emerald-200 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEp4Hj_3YTFWHQ67p3LWteQa5iEN2REmK07BqCNrrS_Gwf0rWSz3nb9xPud8fKtCoF1kGSi6ufjY4ofZITpj3HzEMi9lobiIjUiPlCv_OCdoAhhpUCOLVF_R9N1JeCYMg2yXU9NkcP6lnPSBezMMwB5Eoo0xzQ9kVD2Wjx43q8MfniO47fpBuzr6Nza2-BV3DLmmuV80aL2mt34GHIKhD6VuAHPI2fuqf7OWqIPnU90lAsd2u6TZI7OvY4r_UKkqseKYpUfB7xNPg">
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="pt-28 px-4 md:px-8 pb-10 max-w-[1600px] mx-auto space-y-6">
+<!-- Welcome Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 animate-fade-slide-up">
+<div>
+<h2 class="font-headline-lg text-3xl font-bold text-slate-800 tracking-tight mb-1">Overview Sistem</h2>
+<p class="text-sm text-slate-500 font-medium">Metrik kunci ekosistem Lumina Village.</p>
+</div>
+<div class="flex items-center gap-2 bg-white px-4 py-2 rounded-xl border border-slate-200 text-slate-600 shadow-sm font-medium text-sm">
+<span class="material-symbols-outlined text-[18px] text-emerald-600">calendar_month</span>
+<span id="current-date" class="">22 Mei 2026</span>
+</div>
+</div>
+<!-- Statistics Grid (Premium Style) -->
+<section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<!-- Stat Card 1 -->
+<div class="premium-card p-5 relative overflow-hidden animate-fade-slide-up delay-100 group">
+<div class="stat-card-bg group-hover:opacity-50 transition-opacity"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-emerald-50 rounded-xl text-emerald-600 ring-1 ring-emerald-100/50">
+<span class="material-symbols-outlined">location_city</span>
+</div>
+<span class="text-[11px] font-bold text-emerald-700 flex items-center gap-0.5 bg-emerald-100 px-2 py-1 rounded-md"><span class="material-symbols-outlined text-[12px]">trending_up</span> 12%</span>
+</div>
+<h3 class="font-headline-md text-2xl font-bold text-slate-800 mb-1">1,240</h3>
+<p class="text-xs font-medium text-slate-500">Total Desa Aktif</p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="premium-card p-5 relative overflow-hidden animate-fade-slide-up delay-200 group">
+<div class="stat-card-bg group-hover:opacity-50 transition-opacity"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-blue-50 rounded-xl text-blue-600 ring-1 ring-blue-100/50">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-[11px] font-bold text-emerald-700 flex items-center gap-0.5 bg-emerald-100 px-2 py-1 rounded-md"><span class="material-symbols-outlined text-[12px]">trending_up</span> 8.5%</span>
+</div>
+<h3 class="font-headline-md text-2xl font-bold text-slate-800 mb-1">85.2k</h3>
+<p class="text-xs font-medium text-slate-500">Total Pengguna</p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="premium-card p-5 relative overflow-hidden animate-fade-slide-up delay-300 group">
+<div class="stat-card-bg group-hover:opacity-50 transition-opacity"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-rose-50 rounded-xl text-rose-600 ring-1 ring-rose-100/50">
+<span class="material-symbols-outlined">report</span>
+</div>
+<span class="text-[11px] font-bold text-rose-700 flex items-center gap-0.5 bg-rose-100 px-2 py-1 rounded-md"><span class="material-symbols-outlined text-[12px]">trending_down</span> 2.1%</span>
+</div>
+<h3 class="font-headline-md text-2xl font-bold text-slate-800 mb-1">12.4k</h3>
+<p class="text-xs font-medium text-slate-500">Laporan Warga</p>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="premium-card p-5 relative overflow-hidden animate-fade-slide-up delay-400 group">
+<div class="stat-card-bg group-hover:opacity-50 transition-opacity"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-amber-50 rounded-xl text-amber-600 ring-1 ring-amber-100/50">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<span class="text-[11px] font-bold text-emerald-700 flex items-center gap-0.5 bg-emerald-100 px-2 py-1 rounded-md"><span class="material-symbols-outlined text-[12px]">trending_up</span> 15%</span>
+</div>
+<h3 class="font-headline-md text-2xl font-bold text-slate-800 mb-1">4.2k</h3>
+<p class="text-xs font-medium text-slate-500">Total UMKM</p>
+</div>
+</div>
+<!-- Stat Card 5 -->
+<div class="premium-card p-5 relative overflow-hidden animate-fade-slide-up delay-500 group">
+<div class="stat-card-bg group-hover:opacity-50 transition-opacity"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-indigo-50 rounded-xl text-indigo-600 ring-1 ring-indigo-100/50">
+<span class="material-symbols-outlined">visibility</span>
+</div>
+<span class="text-[11px] font-bold text-slate-500 flex items-center gap-0.5 bg-slate-100 px-2 py-1 rounded-md"><span class="material-symbols-outlined text-[12px]">remove</span> 0%</span>
+</div>
+<h3 class="font-headline-md text-2xl font-bold text-slate-800 mb-1">1.2M</h3>
+<p class="text-xs font-medium text-slate-500">Pengunjung/Bulan</p>
+</div>
+</div>
+<!-- Stat Card 6 (Warning) -->
+<div class="premium-card p-5 relative overflow-hidden animate-fade-slide-up delay-600 border-rose-200">
+<div class="absolute inset-0 bg-gradient-to-br from-rose-50/50 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-slate-100">
+<div class="h-full bg-rose-500 progress-animate" style="width: 84%;"></div>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-rose-100 rounded-xl text-rose-600">
+<span class="material-symbols-outlined">storage</span>
+</div>
+<span class="text-[11px] font-bold text-rose-700 bg-rose-100 px-2 py-1 rounded-md animate-pulse">84% Kapasitas</span>
+</div>
+<h3 class="font-headline-md text-2xl font-bold text-rose-600 mb-1">1.8 TB</h3>
+<p class="text-xs font-medium text-slate-500">Penggunaan Storage</p>
+</div>
+</div>
+</section>
+<!-- Main Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column (Span 2) -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Analytics Glass Panel -->
+<section class="glass-panel rounded-3xl p-6 sm:p-8 animate-fade-slide-up delay-300 relative overflow-hidden border-white shadow-glass">
+<div class="absolute -top-40 -right-40 w-96 h-96 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4 relative z-10">
+<div>
+<h3 class="font-headline-sm text-lg font-bold text-slate-800">Pertumbuhan &amp; Traffic</h3>
+<p class="text-xs font-medium text-slate-500 mt-1">Metrik performa platform keseluruhan</p>
+</div>
+<div class="flex bg-slate-100/80 p-1 rounded-lg backdrop-blur-sm border border-slate-200/50">
+<button class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-700">Minggu</button>
+<button class="px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-emerald-600 shadow-sm border border-slate-200/50">Bulan</button>
+<button class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-700">Tahun</button>
+</div>
+</div>
+<div class="h-72 w-full relative z-10">
+<svg class="w-full h-full drop-shadow-sm" preserveAspectRatio="none" viewBox="0 0 800 250">
+<!-- Grid -->
+<g opacity="0.6" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1">
+<path d="M0,50 L800,50 M0,100 L800,100 M0,150 L800,150 M0,200 L800,200"></path>
+</g>
+<!-- Gradients -->
+<defs>
+<linearGradient id="gradGreen" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#10b981" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#10b981" stop-opacity="0"></stop>
+</linearGradient>
+<linearGradient id="gradBlue" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#3b82f6" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#3b82f6" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<!-- Traffic (Blue) -->
+<path d="M0,200 L100,180 L200,190 L300,120 L400,150 L500,80 L600,110 L700,50 L800,70 L800,250 L0,250 Z" fill="url(#gradBlue)"></path>
+<path d="M0,200 L100,180 L200,190 L300,120 L400,150 L500,80 L600,110 L700,50 L800,70" fill="none" stroke="#3b82f6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Pertumbuhan (Green) -->
+<path d="M0,250 L100,220 L200,200 L300,170 L400,140 L500,120 L600,90 L700,60 L800,20 L800,250 L0,250 Z" fill="url(#gradGreen)"></path>
+<path d="M0,250 L100,220 L200,200 L300,170 L400,140 L500,120 L600,90 L700,60 L800,20" fill="none" stroke="#10b981" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Points -->
+<circle cx="300" cy="120" fill="#fff" r="4" stroke="#3b82f6" stroke-width="2"></circle>
+<circle cx="600" cy="90" fill="#fff" r="4" stroke="#10b981" stroke-width="2"></circle>
+</svg>
+</div>
+<div class="flex justify-center gap-8 mt-6 relative z-10 border-t border-slate-100 pt-4">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm"></div>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Pertumbuhan Desa</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-sm"></div>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Traffic Pengunjung</span>
+</div>
+</div>
+</section>
+<!-- Tenants Table -->
+<section class="premium-card p-0 overflow-hidden animate-fade-slide-up delay-400">
+<div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white/50">
+<div>
+<h3 class="font-headline-sm text-lg font-bold text-slate-800">Tenant Terbaru</h3>
+<p class="text-xs font-medium text-slate-500 mt-1">Registrasi desa aktif terakhir</p>
+</div>
+<button class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg transition-colors">
+                                Lihat Semua
+                            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 text-[10px] uppercase tracking-wider font-bold text-slate-500">
+<th class="py-4 px-6 font-semibold">Nama Desa</th>
+<th class="py-4 px-6 font-semibold">Domain</th>
+<th class="py-4 px-6 font-semibold">Status</th>
+<th class="py-4 px-6 font-semibold text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="text-sm divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-sm ring-1 ring-emerald-200/50">D</div>
+<div>
+<p class="font-semibold text-slate-800 group-hover:text-emerald-600 transition-colors">Desa Digital Sukamaju</p>
+<p class="text-xs text-slate-500">Jawa Barat</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-slate-600 font-medium">sukamaju.desa.id</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-[11px] px-2.5 py-1 rounded-md font-bold border border-emerald-200/50 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
+                                            </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-emerald-600 transition-colors p-1.5 rounded-lg hover:bg-emerald-50"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm ring-1 ring-blue-200/50">M</div>
+<div>
+<p class="font-semibold text-slate-800 group-hover:text-emerald-600 transition-colors">Mekar Sari Smart Village</p>
+<p class="text-xs text-slate-500">Jawa Tengah</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-slate-600 font-medium">mekarsari.desa.id</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-[11px] px-2.5 py-1 rounded-md font-bold border border-emerald-200/50 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
+                                            </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-emerald-600 transition-colors p-1.5 rounded-lg hover:bg-emerald-50"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700 font-bold text-sm ring-1 ring-amber-200/50">K</div>
+<div>
+<p class="font-semibold text-slate-800 group-hover:text-emerald-600 transition-colors">Kampung Inovasi Maju</p>
+<p class="text-xs text-slate-500">Jawa Timur</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-slate-600 font-medium">inovasimaju.id</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 text-[11px] px-2.5 py-1 rounded-md font-bold border border-amber-200/50 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Setup
+                                            </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-emerald-600 transition-colors p-1.5 rounded-lg hover:bg-emerald-50"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Column (Widgets) -->
+<div class="space-y-6">
+<!-- System Health Widget -->
+<section class="premium-card p-6 animate-fade-slide-up delay-400">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-base font-bold text-slate-800">Kesehatan Sistem</h3>
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 border border-emerald-100 rounded-md">
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="text-[10px] text-emerald-700 font-bold uppercase tracking-wide">Normal</span>
+</div>
+</div>
+<div class="space-y-5">
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">memory</span> CPU Core</span>
+<span class="text-sm font-bold text-slate-800">42%</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-emerald-500 h-full rounded-full progress-animate" style="width: 42%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">dns</span> Memory (RAM)</span>
+<span class="text-sm font-bold text-slate-800">68%</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-amber-500 h-full rounded-full progress-animate" style="width: 68%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">cloud</span> I/O Network</span>
+<span class="text-sm font-bold text-slate-800">1.2 GB/s</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-blue-500 h-full rounded-full progress-animate" style="width: 30%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Broadcast Widget -->
+<section class="premium-card p-6 animate-fade-slide-up delay-500 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent pointer-events-none"></div>
+<h3 class="font-headline-sm text-base font-bold text-slate-800 mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 text-[20px]">campaign</span>
+                            Siaran Cepat
+                        </h3>
+<p class="text-xs font-medium text-slate-500 mb-4">Push notifikasi ke semua dashboard tenant.</p>
+<div class="relative mb-4">
+<textarea class="w-full rounded-xl border-slate-200 bg-slate-50/50 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm p-3.5 shadow-sm placeholder:text-slate-400 resize-none transition-all" placeholder="Ketik pengumuman..." rows="2"></textarea>
+</div>
+<button class="w-full bg-slate-900 text-white px-4 py-2.5 rounded-xl hover:bg-slate-800 transition-all font-semibold text-sm flex items-center justify-center gap-2 group-hover:shadow-lg">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                            Kirim Broadcast
+                        </button>
+</section>
+<!-- Activity Feed Widget -->
+<section class="premium-card p-6 animate-fade-slide-up delay-600">
+<div class="flex justify-between items-center mb-5">
+<h3 class="font-headline-sm text-base font-bold text-slate-800">Umpan Aktivitas</h3>
+</div>
+<div class="relative border-l-2 border-slate-100 ml-3 space-y-6 pb-2">
+<!-- Item 1 -->
+<div class="relative pl-5">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-4 border-white bg-emerald-500 shadow-sm"></div>
+<p class="text-sm font-bold text-slate-800 leading-tight">Tenant Baru Bergabung</p>
+<p class="text-xs font-medium text-slate-500 mt-1">Desa Digital Sukamaju menyelesaikan registrasi dan setup awal.</p>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-2 block">2 menit yang lalu</span>
+</div>
+<!-- Item 2 -->
+<div class="relative pl-5">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-4 border-white bg-rose-500 shadow-sm"></div>
+<p class="text-sm font-bold text-slate-800 leading-tight">Peringatan Storage Node-B</p>
+<p class="text-xs font-medium text-slate-500 mt-1">Kapasitas penyimpanan mencapai ambang batas kritis (84%).</p>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-2 block">1 jam yang lalu</span>
+</div>
+<!-- Item 3 -->
+<div class="relative pl-5">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-4 border-white bg-blue-500 shadow-sm"></div>
+<p class="text-sm font-bold text-slate-800 leading-tight">Sistem Diperbarui (v2.4)</p>
+<p class="text-xs font-medium text-slate-500 mt-1">Patch keamanan dan modul analitik baru berhasil di-deploy.</p>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-2 block">3 jam yang lalu</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<script>
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' });
+    </script>
+
+
+</body></html>

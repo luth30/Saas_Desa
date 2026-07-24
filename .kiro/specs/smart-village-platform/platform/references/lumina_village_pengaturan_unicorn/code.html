@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pengaturan | Lumina Village Super Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#dce9ff",
+                      "secondary-fixed": "#dae2fd",
+                      "surface-tint": "#006e2d",
+                      "on-primary-fixed-variant": "#005320",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#3e4a3d",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-primary-container": "#f7fff2",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "outline-variant": "#bdcaba",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-bright": "#f8f9ff",
+                      "primary-fixed-dim": "#62df7d",
+                      "tertiary-fixed": "#d9e6dd",
+                      "on-tertiary-fixed": "#131e19",
+                      "on-background": "#0b1c30",
+                      "outline": "#6e7b6c",
+                      "on-tertiary-container": "#f5fff7",
+                      "surface-dim": "#cbdbf5",
+                      "surface": "#f8f9ff",
+                      "primary": "#006b2c",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#3e4943",
+                      "on-secondary-fixed": "#131b2e",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#213145",
+                      "tertiary-fixed-dim": "#bdcac1",
+                      "on-primary-fixed": "#002109",
+                      "primary-fixed": "#7ffc97",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#6b7770",
+                      "surface-container": "#e5eeff",
+                      "primary-container": "#00873a",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#535f58",
+                      "surface-container-low": "#eff4ff",
+                      "secondary": "#565e74",
+                      "on-surface": "#0b1c30",
+                      "background": "#f8f9ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "inverse-primary": "#62df7d",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary-container": "#5c647a",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "secondary-container": "#dae2fd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "max-content-width": "1440px",
+                      "container-padding": "32px",
+                      "base": "8px",
+                      "sidebar-width": "280px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Sora"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg-mobile": ["Sora"],
+                      "headline-md": ["Sora"],
+                      "headline-sm": ["Sora"],
+                      "headline-lg": ["Sora"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .deep-shadow {
+            box-shadow: 0 10px 15px -3px rgba(2, 6, 23, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .tab-active {
+            position: relative;
+        }
+        .tab-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #006b2c;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden">
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-[#020617] shadow-2xl flex flex-col py-8 overflow-y-auto z-50">
+<div class="px-8 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-gradient-to-tr from-[#16a34a] to-[#22c55e] rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">villa</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-fixed leading-tight">Lumina Village</h1>
+<p class="font-label-md text-label-md text-secondary-fixed-dim">Super Admin Console</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-4">
+<!-- Navigation items from JSON logic -->
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="corporate_fare">corporate_fare</span>
+<span class="font-label-md text-label-md">Tenants</span>
+</a>
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-label-md text-label-md">Domain</span>
+</a>
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="subscriptions">subscriptions</span>
+<span class="font-label-md text-label-md">Subscription</span>
+</a>
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="extension">extension</span>
+<span class="font-label-md text-label-md">Features</span>
+</a>
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="monitor_heart">monitor_heart</span>
+<span class="font-label-md text-label-md">Monitoring</span>
+</a>
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="podcasts">podcasts</span>
+<span class="font-label-md text-label-md">Broadcast</span>
+</a>
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-label-md text-label-md">Logs</span>
+</a>
+<a class="flex items-center gap-4 text-secondary-fixed-dim px-6 py-3 hover:bg-white/5 hover:text-primary-fixed transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-label-md text-label-md">Security</span>
+</a>
+<!-- Active State Logic applied to Settings -->
+<a class="flex items-center gap-4 text-primary-fixed font-bold border-r-4 border-primary px-6 py-3 translate-x-1 transition-transform duration-200 bg-white/5 rounded-l-xl" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6">
+<div class="bg-white/5 rounded-2xl p-4 flex items-center gap-3">
+<img alt="Lumina Village Admin Avatar" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="Close-up portrait of a professional male administrator in a clean office setting, featuring neutral, high-key lighting that creates a bright, modern light-mode aesthetic. The individual has a friendly but authoritative expression, representing technological stewardship. The background is softly blurred with minimalist tech details in emerald green and slate blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANBT233cYcj5F07qpO_30_W3tBWbb8GJOUq41GiyRIfm-nT-s0NrIKWX54oBw3OUJ510L1C2xhfqFlGLVk0vPdlG_OklZ8IecOtZrxL0LfGEGoRL9Fe_jmJIUU9lhu12Z7xG2nZBttdCYuz8MNvWgxZjpVCGBBzDmKNFAmvTF78XGmjt7hawH0Yuife6eFxTzV_2B10najuNEfPMp72jXCEHLg7L-a53rFnSYERVXDgTIMNrmHFJS1vy02nl015eVW6SDugH1_q-Y"/>
+<div class="overflow-hidden">
+<p class="font-label-md text-label-md text-white truncate">Adi Wijaya</p>
+<p class="font-body-sm text-[11px] text-secondary-fixed-dim truncate">Super Admin Account</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="ml-[280px] p-[32px] max-w-[1440px]">
+<!-- TOP NAV BAR -->
+<header class="fixed top-4 right-4 left-[312px] bg-surface/80 backdrop-blur-xl border border-outline-variant/30 rounded-2xl shadow-lg shadow-secondary/5 flex justify-between items-center px-6 h-16 z-40 transition-all">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="w-full relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary/20 font-body-sm transition-all outline-none" placeholder="Cari pengaturan..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high/50 rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high/50 rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-3">
+<img alt="Super Admin Profile" class="w-10 h-10 rounded-full border border-primary-container object-cover" data-alt="Professional profile headshot of a senior system administrator in a contemporary tech office, characterized by clean lines and an airy atmosphere. The lighting is bright and even, reinforcing a visionary and dependable brand personality. The aesthetic is sophisticated with emerald green accents in the background environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYc2Sh0xVLWUz8la1XLD3dpFr2p9yta1OUh5u9g3qNjHfjeCoIudrZR201FSxarvzWoMObcMEe1S2nJF3vJGiY8uKVARdvKVMTCrGqtOMoE17bP40ChCVu6KAufPzI0_TO_SHmtqga2vNQSgpO6a-nigGsRLyokb4iPWp5KL60JN5IFg2H4dTtFMUhYl-SYe64lyzxMuPawP5D5THAjMisJB8qTO5ji6gW61nbfSiecbW1ulAokKHbQ2DYaf9i0VAWK3qPSGWUToI"/>
+</div>
+</div>
+</header>
+<!-- PAGE HEADER -->
+<div class="mt-20 mb-8">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Pengaturan Sistem</h2>
+<p class="font-body-md text-on-surface-variant">Kelola konfigurasi platform dan preferensi administrator pusat Lumina Village.</p>
+</div>
+<!-- BENTO GRID LAYOUT -->
+<div class="grid grid-cols-12 gap-6">
+<!-- LEFT COLUMN: PROFILE & CONFIG -->
+<div class="col-span-12 lg:col-span-7 space-y-6">
+<!-- PROFILE ADMIN CARD -->
+<section class="glass-card deep-shadow border border-outline-variant/30 rounded-[24px] p-6 transition-all hover:border-primary/20">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-primary-container/10 rounded-xl">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Profil Admin</h3>
+<p class="font-body-sm text-on-surface-variant">Kelola identitas publik Anda</p>
+</div>
+</div>
+<button class="px-6 py-2 bg-gradient-to-r from-[#16a34a] to-[#22c55e] text-white rounded-xl font-label-md hover:shadow-lg transition-all active:scale-95">Simpan Perubahan</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Nama Lengkap</label>
+<input class="bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 font-body-md" type="text" value="Adi Wijaya"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Alamat Email</label>
+<input class="bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 font-body-md" type="email" value="adi.wijaya@lumina.village"/>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center border-2 border-dashed border-outline-variant/50 rounded-2xl p-6 bg-surface-container-low/50">
+<div class="relative group">
+<img alt="Avatar Preview" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiBuded_PvKnnvzcQjkwaBRrvuY_QkRWhzYfBSsCXmoV7MZIptFQcWlygQKR59N439YvTgfnm89TN1-8uNKG5iuozqiejyJhQMCR0cYhlEFXn8KGt6emYlCmobmHZjbryK46YfupwJUK1J68TuQ4j9mm7bwkvWpr8VVXYVRWLueTNRs_D_GL2vr6BuW7n0S03DGMvY8EjsfqTIo1Nt_cgUS1AHCJUFwzTfbb6pDwbN1YRH7N_ehs9kRZUxpbrr1Oa-NJn8IgaLJKw"/>
+<button class="absolute bottom-0 right-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-all">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<p class="mt-4 font-label-sm text-label-sm text-on-surface-variant">Klik untuk mengubah avatar</p>
+</div>
+</div>
+</section>
+<!-- PLATFORM CONFIGURATION -->
+<section class="glass-card deep-shadow border border-outline-variant/30 rounded-[24px] p-6 transition-all hover:border-primary/20">
+<div class="flex items-center gap-4 mb-8">
+<div class="p-3 bg-secondary-container/30 rounded-xl">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">lan</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Konfigurasi Dasar</h3>
+<p class="font-body-sm text-on-surface-variant">Pengaturan identitas publik Lumina Village</p>
+</div>
+</div>
+<div class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Nama Platform</label>
+<input class="bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 font-body-md" type="text" value="Lumina Village"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Kontak Support</label>
+<input class="bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 font-body-md" type="text" value="+62 811 2233 4455"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Upload Logo Institusi</label>
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-xl">
+<div class="w-12 h-12 bg-white rounded-lg border border-outline-variant/30 flex items-center justify-center p-2">
+<span class="material-symbols-outlined text-primary text-3xl">image</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">lumina-logo-v2.svg</p>
+<p class="font-body-sm text-on-surface-variant text-[12px]">SVG, PNG atau JPG. Maks 5MB.</p>
+</div>
+<button class="text-primary font-label-md hover:underline">Ganti Logo</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- RIGHT COLUMN: NOTIFICATIONS & APPEARANCE -->
+<div class="col-span-12 lg:col-span-5 space-y-6">
+<!-- APPEARANCE PREFERENCE -->
+<section class="glass-card deep-shadow border border-outline-variant/30 rounded-[24px] p-6 transition-all hover:border-primary/20">
+<div class="flex items-center gap-4 mb-8">
+<div class="p-3 bg-tertiary-container/30 rounded-xl">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Preferensi Tampilan</h3>
+<p class="font-body-sm text-on-surface-variant">Personalisasi antarmuka dashboard</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex flex-col gap-3 p-4 rounded-2xl border-2 border-primary bg-white shadow-sm text-left transition-all group" id="lightModeBtn">
+<div class="w-full h-20 bg-slate-50 rounded-lg border border-slate-200 overflow-hidden relative">
+<div class="absolute top-2 left-2 right-2 h-2 bg-slate-200 rounded"></div>
+<div class="absolute top-6 left-2 w-1/2 h-8 bg-white border border-slate-100 rounded shadow-sm"></div>
+<div class="absolute top-6 right-2 w-4 h-8 bg-primary/20 rounded"></div>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Light Mode</p>
+<p class="font-body-sm text-[11px] text-on-surface-variant">Terang dan fokus</p>
+</div>
+<span class="material-symbols-outlined text-primary absolute top-2 right-2">check_circle</span>
+</button>
+<button class="flex flex-col gap-3 p-4 rounded-2xl border-2 border-transparent bg-slate-900 text-left transition-all hover:bg-slate-800 opacity-60" id="darkModeBtn">
+<div class="w-full h-20 bg-slate-800 rounded-lg overflow-hidden relative">
+<div class="absolute top-2 left-2 right-2 h-2 bg-slate-700 rounded"></div>
+<div class="absolute top-6 left-2 w-1/2 h-8 bg-slate-700 rounded shadow-sm"></div>
+<div class="absolute top-6 right-2 w-4 h-8 bg-primary/40 rounded"></div>
+</div>
+<div>
+<p class="font-label-md text-slate-200">Dark Mode</p>
+<p class="font-body-sm text-[11px] text-slate-400">Nyaman di mata</p>
+</div>
+</button>
+</div>
+</section>
+<!-- NOTIFICATION SETTINGS -->
+<section class="glass-card deep-shadow border border-outline-variant/30 rounded-[24px] p-6 transition-all hover:border-primary/20">
+<div class="flex items-center gap-4 mb-8">
+<div class="p-3 bg-amber-100/50 rounded-xl">
+<span class="material-symbols-outlined text-amber-600" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Notifikasi</h3>
+<p class="font-body-sm text-on-surface-variant">Pilih bagaimana Anda diberitahu</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">mail</span>
+<div>
+<p class="font-label-md text-on-surface">Notifikasi Email</p>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Laporan harian &amp; mingguan</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">phone_iphone</span>
+<div>
+<p class="font-label-md text-on-surface">Notifikasi Aplikasi</p>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Peringatan sistem real-time</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#25D366]">chat</span>
+<div>
+<p class="font-label-md text-on-surface">WhatsApp</p>
+<p class="font-body-sm text-[12px] text-on-surface-variant">OTP &amp; Pengumuman mendesak</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- FOOTER INFO -->
+<footer class="mt-12 flex justify-between items-center text-on-surface-variant py-8 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+<p class="font-body-sm text-[12px]">Status Sistem: <span class="font-bold text-primary">Optimal</span></p>
+</div>
+<p class="font-body-sm text-[12px]">Lumina Village Console v2.4.0-pro</p>
+</footer>
+</main>
+<script>
+        // Micro-interactions and simple UI logic
+        document.getElementById('darkModeBtn').addEventListener('click', function() {
+            alert('Mode Gelap akan segera hadir untuk paket Premium.');
+        });
+
+        // Hover effects for cards
+        const cards = document.querySelectorAll('.glass-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Search focus effects
+        const searchInput = document.querySelector('input[type="text"]');
+        const header = document.querySelector('header');
+        
+        searchInput.addEventListener('focus', () => {
+            header.classList.add('ring-2', 'ring-primary/20');
+        });
+        
+        searchInput.addEventListener('blur', () => {
+            header.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>

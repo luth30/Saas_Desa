@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analitik Platform | Lumina Desa</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#00873a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#006b2c",
+                    "outline": "#6e7b6c",
+                    "tertiary": "#535f58",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "tertiary-fixed-dim": "#bdcac1",
+                    "surface-variant": "#d3e4fe",
+                    "on-background": "#0b1c30",
+                    "surface-container": "#e5eeff",
+                    "on-tertiary-fixed-variant": "#3e4943",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#cbdbf5",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#dce9ff",
+                    "secondary": "#565e74",
+                    "tertiary-container": "#6b7770",
+                    "on-tertiary-fixed": "#131e19",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#5c647a",
+                    "outline-variant": "#bdcaba",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface": "#f8f9ff",
+                    "surface-tint": "#006e2d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "on-primary-fixed-variant": "#005320",
+                    "inverse-primary": "#62df7d",
+                    "on-surface": "#0b1c30",
+                    "secondary-container": "#dae2fd",
+                    "on-primary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "tertiary-fixed": "#d9e6dd",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#002109",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-container": "#f7fff2",
+                    "secondary-fixed": "#dae2fd",
+                    "inverse-surface": "#213145",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-fixed": "#7ffc97",
+                    "on-surface-variant": "#3e4a3d",
+                    "on-tertiary-container": "#f5fff7",
+                    "primary-fixed-dim": "#62df7d",
+                    "on-secondary-fixed": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "max-content-width": "1440px",
+                    "container-padding": "32px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "sidebar-width": "280px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Sora"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f8f9ff; scroll-behavior: smooth; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(226, 232, 240, 0.8); }
+        .sidebar-gradient { background: linear-gradient(180deg, #020617 0%, #0b1c30 100%); }
+        .chart-glow { filter: drop-shadow(0 0 8px rgba(0, 107, 44, 0.3)); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface overflow-x-hidden">
+<!-- Fixed Side Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-[#020617] border-r border-outline-variant/10 shadow-2xl shadow-secondary/20 flex flex-col h-full py-6 z-50">
+<div class="px-6 mb-10">
+<h1 class="text-headline-md font-headline-md font-bold text-white tracking-tight">Lumina Desa</h1>
+<p class="text-secondary-fixed-dim text-label-sm opacity-60">Super Admin Platform</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Nav Item: Dasbor (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 text-white bg-gradient-to-r from-primary to-primary-container rounded-xl mx-2 transition-all duration-300 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dasbor</span>
+</a>
+<!-- Nav Items -->
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white hover:bg-white/5 transition-colors duration-200 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">router</span>
+<span class="font-label-md text-label-md">Infrastruktur</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white hover:bg-white/5 transition-colors duration-200 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Penduduk</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white hover:bg-white/5 transition-colors duration-200 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md text-label-md">Layanan Publik</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white hover:bg-white/5 transition-colors duration-200 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Keuangan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white hover:bg-white/5 transition-colors duration-200 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-md text-label-md">Keamanan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-white hover:bg-white/5 transition-colors duration-200 mx-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Pengaturan</span>
+</a>
+</nav>
+<div class="px-4 mt-auto pt-6 space-y-4">
+<button class="w-full bg-error/10 hover:bg-error/20 text-error font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[20px]">report</span>
+                Laporan Darurat
+            </button>
+<div class="border-t border-white/10 pt-4">
+<a class="flex items-center gap-3 px-4 py-2 text-secondary-fixed-dim hover:text-white transition-colors text-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Bantuan
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary-fixed-dim hover:text-white transition-colors text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Keluar
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="fixed top-4 right-8 left-[312px] h-16 glass-card rounded-2xl flex justify-between items-center px-6 py-3 z-40 shadow-lg shadow-on-background/5 transition-all duration-300">
+<div class="flex items-center gap-6">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-xl text-body-sm focus:ring-2 focus:ring-primary/20 placeholder:text-outline/50 transition-all" placeholder="Cari data analitik..." type="text"/>
+</div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 text-label-md transition-colors" href="#">Statistik</a>
+<a class="text-secondary hover:text-primary transition-colors text-label-md" href="#">Peta Citra</a>
+<a class="text-secondary hover:text-primary transition-colors text-label-md" href="#">Log Sistem</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<button class="p-2 hover:bg-surface-container-low/50 rounded-lg text-secondary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low/50 rounded-lg text-secondary transition-all">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low/50 rounded-lg text-secondary transition-all">
+<span class="material-symbols-outlined">translate</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline/10 mx-1"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-label-md text-on-surface">Admin Utama</p>
+<p class="text-[10px] text-outline font-medium tracking-wider uppercase">Region West</p>
+</div>
+<img alt="Admin Avatar" class="w-10 h-10 rounded-xl object-cover ring-2 ring-primary/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7PJX2j0NrZPnlMCIAU-br2pyypINSzrzBGsoF2X-5ClQ9-3laMnaropdxOIkPX_MtMOMOxvPRQSGMG_2Tq-7xZ5hhQ60CgcCA-CZ6Bp51NZAk-oJKArl_S0nLST02Srnozx3jwM_5iVRM1LXOlxIcshwgUIEO0ySrZhGulqF3bmyZmOPjDE_0bkpoDD3fBkJjHG8bUs2nS45zBQpLxVEGJSVV_Hjaa0MPibVuGcQz1398v0E5_J5Lc_P7e_jblDiP29c8621JlyQ"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="mt-28 px-8 pb-12 flex-1">
+<!-- Page Header -->
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Analitik Platform</h2>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl mt-1">Pantau pertumbuhan ekosistem, trafik data, dan performa layanan desa secara real-time.</p>
+</div>
+<!-- Metric Cards Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Card 1: Total Penduduk -->
+<div class="glass-card p-6 rounded-3xl shadow-sm hover:shadow-md transition-all group overflow-hidden relative">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/10 rounded-2xl text-primary">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<div class="flex items-center gap-1 text-primary-container font-label-md text-label-md bg-primary-container/10 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+12.5%</span>
+</div>
+</div>
+<div>
+<p class="text-secondary font-label-md text-label-md uppercase tracking-wider">Total Penduduk Terdaftar</p>
+<h3 class="font-display-lg text-display-lg mt-1">1,284,392</h3>
+</div>
+<div class="mt-6 h-12 w-full">
+<!-- Mini Growth Chart Placeholder -->
+<div class="flex items-end gap-1 h-full opacity-40">
+<div class="bg-primary w-full rounded-t-sm h-[30%]"></div>
+<div class="bg-primary w-full rounded-t-sm h-[45%]"></div>
+<div class="bg-primary w-full rounded-t-sm h-[35%]"></div>
+<div class="bg-primary w-full rounded-t-sm h-[60%]"></div>
+<div class="bg-primary w-full rounded-t-sm h-[55%]"></div>
+<div class="bg-primary w-full rounded-t-sm h-[80%]"></div>
+<div class="bg-primary w-full rounded-t-sm h-[100%]"></div>
+</div>
+</div>
+</div>
+<!-- Card 2: Aktivitas Tenant -->
+<div class="glass-card p-6 rounded-3xl shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container/50 rounded-2xl text-primary">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div class="flex items-center gap-1 text-primary-container font-label-md text-label-md bg-primary-container/10 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Stabil</span>
+</div>
+</div>
+<div>
+<p class="text-secondary font-label-md text-label-md uppercase tracking-wider">Aktivitas Tenant Harian</p>
+<h3 class="font-display-lg text-display-lg mt-1">45,821</h3>
+</div>
+<p class="text-body-sm text-outline mt-2 italic">Aktifitas rata-rata per jam: 1.9k request</p>
+</div>
+<!-- Card 3: Total Transaksi -->
+<div class="glass-card p-6 rounded-3xl shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-container/20 rounded-2xl text-primary">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div class="flex items-center gap-1 text-primary-container font-label-md text-label-md bg-primary-container/10 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Live</span>
+</div>
+</div>
+<div>
+<p class="text-secondary font-label-md text-label-md uppercase tracking-wider">Total Transaksi Digital</p>
+<h3 class="font-display-lg text-display-lg mt-1">Rp 8.24B</h3>
+</div>
+<div class="mt-4 flex items-center gap-2 overflow-hidden">
+<div class="flex -space-x-2">
+<img alt="User 1" class="w-6 h-6 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeRj3WSwO6XGtOPzF3ejdGWf_X0MQVULW_joU6ZavY269y2GgCT6iH98FVs_9CgZdBX-2z6F7_IT0JxCRW2xxu0jZgaWQlQp2yr7BsdOTdnd00N4mmXRrLOFr5S2FiZVHMWd1VaqPc-4GzDPMKyskBdBcI2RZptwBermkOSnJbmcV-0a-Vj-U8ifmpkpuEQvOZ37UpWEssndEt_KHF_AN5cbJgl3ZKdEFVNwPttSvIRWl2BwTd9-nD47QHCpNiNDdk_9TZz5nN7_o"/>
+<img alt="User 2" class="w-6 h-6 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH9KUv50adu-AfxisZGSOjGSoXOvwJk1KKZR8YhjM9tCB9DZFFHCa4iW3mDRwPvPBZVD4tQ39N58-dfyVU14GHNM1HkXOAuMWMZxWg90_GtOte7t92l9wASUMwOkcQ9WbZT-2gI5q-F3c7WvMLs1lPGgdOOxacWo7B68HBraeXoqenCydlNfM19o-2gRunQh_lH18TgOWQ4_PaOR61G69fnelnbk1cC-DLXFxPr9XeNox7XRMf3CB3T6GH6krAvmTn4nc4aov1Td8"/>
+<img alt="User 3" class="w-6 h-6 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9jFAhyhm3Lnb8EXoSE83-PV5m2aUuyYp7ONue-9WIv4ULZty9aoISwnSUJyfIyLz66tPfMBoezEACmBOE8vTzlMv29h5AJw6cUcQcqfhuOVAzyFkMzriTxIElLrkjObgtQvR_MAjxeDsKQJv__0T5arlAAQOHX5EgeYtQ7i9q8kdqDAvwMVBCChLwApUqbd3b55uUbPRSIbBACEdpigAlWBoB3FlvYEAjP6t1dUQtuts3EkM-JnTSL29Bx5p8qxlpcKXwp1o98i0"/>
+</div>
+<span class="text-label-sm text-outline">Transaksi baru 2 detik yang lalu</span>
+</div>
+</div>
+</div>
+<!-- Visual Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Large Line Chart: Pertumbuhan Desa & Trafik -->
+<div class="lg:col-span-2 glass-card p-8 rounded-[32px] flex flex-col min-h-[480px]">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Pertumbuhan Desa &amp; Trafik Pengunjung</h4>
+<p class="text-body-sm text-secondary">Visualisasi tren penggunaan platform Lumina secara global</p>
+</div>
+<div class="flex bg-surface-container-low p-1 rounded-xl">
+<button class="px-4 py-1.5 text-label-sm bg-white shadow-sm rounded-lg text-primary">Mingguan</button>
+<button class="px-4 py-1.5 text-label-sm text-secondary hover:text-on-surface transition-colors">Bulanan</button>
+<button class="px-4 py-1.5 text-label-sm text-secondary hover:text-on-surface transition-colors">Tahunan</button>
+</div>
+</div>
+<div class="flex-1 relative flex items-end justify-between gap-4 px-2">
+<!-- Simulated Chart Grid -->
+<div class="absolute inset-0 flex flex-col justify-between opacity-5">
+<div class="border-t border-on-background w-full"></div>
+<div class="border-t border-on-background w-full"></div>
+<div class="border-t border-on-background w-full"></div>
+<div class="border-t border-on-background w-full"></div>
+<div class="border-t border-on-background w-full"></div>
+</div>
+<!-- Chart Visualization Bars/SVG -->
+<div class="relative flex-1 h-[250px] flex items-end justify-around">
+<!-- SVG for Line Trend -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none">
+<path class="chart-glow" d="M0,200 Q150,50 300,120 T600,80 T900,150 T1200,30" fill="none" stroke="#006b2c" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="150" cy="50" fill="#006b2c" r="6" stroke="white" stroke-width="2"></circle>
+<circle cx="600" cy="80" fill="#006b2c" r="6" stroke="white" stroke-width="2"></circle>
+</svg>
+<div class="h-[60%] w-4 bg-primary/5 rounded-t-full"></div>
+<div class="h-[75%] w-4 bg-primary/5 rounded-t-full"></div>
+<div class="h-[45%] w-4 bg-primary/5 rounded-t-full"></div>
+<div class="h-[90%] w-4 bg-primary/10 rounded-t-full"></div>
+<div class="h-[65%] w-4 bg-primary/5 rounded-t-full"></div>
+<div class="h-[80%] w-4 bg-primary/5 rounded-t-full"></div>
+<div class="h-[100%] w-4 bg-primary/10 rounded-t-full"></div>
+</div>
+</div>
+<div class="flex justify-between mt-6 text-label-sm text-outline px-4">
+<span>Senin</span><span>Selasa</span><span>Rabu</span><span>Kamis</span><span>Jumat</span><span>Sabtu</span><span>Minggu</span>
+</div>
+</div>
+<!-- Distribution Chart: Penggunaan Modul Terpopuler -->
+<div class="glass-card p-8 rounded-[32px] flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Modul Terpopuler</h4>
+<p class="text-body-sm text-secondary mb-8">Distribusi penggunaan layanan oleh penduduk</p>
+<div class="flex-1 flex flex-col justify-center items-center">
+<!-- Simulated Doughnut Chart -->
+<div class="relative w-48 h-48 mb-8">
+<div class="absolute inset-0 border-[24px] border-primary rounded-full"></div>
+<div class="absolute inset-0 border-[24px] border-tertiary-container rounded-full" style="clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%);"></div>
+<div class="absolute inset-0 border-[24px] border-outline-variant/30 rounded-full" style="clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md">74%</span>
+<span class="text-label-sm text-outline">Civic Services</span>
+</div>
+</div>
+<div class="w-full space-y-3">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-body-sm text-on-surface">Administrasi Desa</span>
+</div>
+<span class="font-label-md">42%</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary-container"></div>
+<span class="text-body-sm text-on-surface">Layanan Sosial</span>
+</div>
+<span class="font-label-md">32%</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<span class="text-body-sm text-on-surface">Pajak &amp; Retribusi</span>
+</div>
+<span class="font-label-md">26%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Regional Map Section -->
+<div class="mt-8">
+<div class="glass-card p-8 rounded-[32px] overflow-hidden">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Sebaran Desa Aktif</h4>
+<p class="text-body-sm text-secondary">Lokasi geografis titik integrasi Lumina Desa di seluruh Indonesia</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 bg-primary/5 px-4 py-2 rounded-xl border border-primary/10">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-label-sm text-primary">Live Points: 1,420</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-white px-6 py-2 rounded-xl text-label-md font-label-md transition-all">Ekspor PDF</button>
+</div>
+</div>
+<div class="relative w-full aspect-[21/9] bg-surface-container-low rounded-2xl overflow-hidden group">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-1000" data-alt="A highly detailed topographical map of Indonesia rendered in a futuristic, digital aesthetic. The map uses a sophisticated color palette of deep navies and charcoal grays, with vibrant emerald green glowing data points scattered across the islands. Sleek, thin lines represent regional boundaries, and a subtle glassmorphism overlay displays translucent data labels over major cities. The overall mood is high-tech, precise, and authoritative." data-location="Indonesia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDlWHHABIcGoFbZ-TRxzRmCTRPpT_Ho-jyO2Tx7Rt_BrV_uaQwA6fiQPH4E53JUkYoJpxXRT6YAcoNlqyWZlIJdWIYU8scNkGKVukV7PsIr_2sxhKUd8ifxQ59ulW8Frk0UEi0p1zLzeatxkaqDKS3NVrJRE2G3NWpLFa98XfIPtw-bFJ2J6xb4Rth77Sy71miRCQqnaOAeHYJq5U3XDlx1NXbLHgzvqA52vKsKznN6KmJAt-diHen5-tiodMkoORbqnC11mHyXfs"/>
+<!-- Map Hotspots -->
+<div class="absolute top-[45%] left-[12%] group cursor-pointer">
+<div class="w-4 h-4 bg-primary rounded-full shadow-[0_0_15px_rgba(0,107,44,0.8)] border-2 border-white"></div>
+<div class="absolute -top-10 -left-12 bg-white/90 backdrop-blur p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-outline-variant shadow-xl">
+<p class="text-label-sm font-bold text-primary">Sumatera Utara</p>
+<p class="text-[10px] text-secondary">322 Desa Aktif</p>
+</div>
+</div>
+<div class="absolute top-[65%] left-[30%] group cursor-pointer">
+<div class="w-4 h-4 bg-primary rounded-full shadow-[0_0_15px_rgba(0,107,44,0.8)] border-2 border-white"></div>
+<div class="absolute -top-10 -left-12 bg-white/90 backdrop-blur p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-outline-variant shadow-xl">
+<p class="text-label-sm font-bold text-primary">Jawa Barat</p>
+<p class="text-[10px] text-secondary">548 Desa Aktif</p>
+</div>
+</div>
+<div class="absolute top-[50%] left-[55%] group cursor-pointer">
+<div class="w-4 h-4 bg-primary rounded-full shadow-[0_0_15px_rgba(0,107,44,0.8)] border-2 border-white"></div>
+<div class="absolute -top-10 -left-12 bg-white/90 backdrop-blur p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-outline-variant shadow-xl">
+<p class="text-label-sm font-bold text-primary">Sulawesi Selatan</p>
+<p class="text-[10px] text-secondary">215 Desa Aktif</p>
+</div>
+</div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<button class="bg-white/80 backdrop-blur-md p-2 rounded-lg shadow-lg hover:bg-white transition-all">
+<span class="material-symbols-outlined text-on-surface">add</span>
+</button>
+<button class="bg-white/80 backdrop-blur-md p-2 rounded-lg shadow-lg hover:bg-white transition-all">
+<span class="material-symbols-outlined text-on-surface">remove</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Integration -->
+<footer class="mt-auto px-8 py-6 flex justify-between items-center text-label-sm text-outline border-t border-outline-variant/10">
+<p>© 2024 Lumina Desa Platform. Hak Cipta Dilindungi.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Syarat &amp; Ketentuan</a>
+<a class="hover:text-primary transition-colors" href="#">Kebijakan Privasi</a>
+<a class="hover:text-primary transition-colors" href="#">Pusat Data Nasional</a>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Only for main screens) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl shadow-primary/40 flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="absolute right-16 bg-on-background text-white px-4 py-2 rounded-xl text-label-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Input Data Manual</span>
+</button>
+<script>
+        // Micro-interaction for top navbar on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('header');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-xl', 'bg-white/95');
+                nav.classList.remove('top-4', 'right-8', 'left-[312px]', 'rounded-2xl');
+                nav.classList.add('top-0', 'right-0', 'left-[280px]', 'rounded-none', 'border-b');
+            } else {
+                nav.classList.remove('shadow-xl', 'bg-white/95', 'top-0', 'right-0', 'left-[280px]', 'rounded-none', 'border-b');
+                nav.classList.add('top-4', 'right-8', 'left-[312px]', 'rounded-2xl');
+            }
+        });
+
+        // Simple interactive effect for charts
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const bars = card.querySelectorAll('.bg-primary\/5, .bg-primary\/10');
+                bars.forEach((bar, index) => {
+                    setTimeout(() => {
+                        bar.classList.add('bg-primary/20');
+                    }, index * 50);
+                });
+            });
+            card.addEventListener('mouseleave', () => {
+                const bars = card.querySelectorAll('.bg-primary\/20');
+                bars.forEach(bar => {
+                    bar.classList.remove('bg-primary/20');
+                });
+            });
+        });
+    </script>
+</body></html>
